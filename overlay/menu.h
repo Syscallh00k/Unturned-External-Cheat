@@ -148,33 +148,26 @@ namespace unturned::overlay::menu {
             ImGui::Checkbox(xorstr_("Box"), &features::visuals::players::box);
             ImGui::Checkbox(xorstr_("Corner Box"), &features::visuals::players::corner_box);
             ImGui::Checkbox(xorstr_("Filled Box"), &features::visuals::players::filled_box);
-            if (features::visuals::players::box || features::visuals::players::corner_box) {
-                ImGui::Spacing();
-                ImGui::ColorEdit4(xorstr_("Box Color"), features::visuals::players::colors::box,
-                                  ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
-            }
+            ImGui::Spacing();
+            ImGui::ColorEdit4(xorstr_("Box Color"), features::visuals::players::colors::box,
+                              ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
             ImGui::Checkbox(xorstr_("View Angles"), &features::visuals::players::view_angles);
-            if (features::visuals::players::view_angles) {
-                ImGui::Spacing();
-                ImGui::ColorEdit4(xorstr_("View Angle Color"), features::visuals::players::colors::view_angles,
-                                  ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
-            }
+            ImGui::Spacing();
+            ImGui::ColorEdit4(xorstr_("View Angle Color"), features::visuals::players::colors::view_angles,
+                              ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
             ImGui::SliderFloat(xorstr_("Bounds Expansion"), &features::visuals::players::expansion, 0.0f, 3.0f);
 
             ImGui::NextColumn();
 
             Header(xorstr_("INFO"), col1);
             ImGui::Checkbox(xorstr_("Distance"), &features::visuals::players::distance);
-            if (features::visuals::players::distance)
-                ImGui::ColorEdit4(xorstr_("Dist Color"), features::visuals::players::colors::distance,
+            ImGui::ColorEdit4(xorstr_("Dist Color"), features::visuals::players::colors::distance,
                                   ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
             ImGui::Checkbox(xorstr_("Username"), &features::visuals::players::username);
-            if (features::visuals::players::username)
-                ImGui::ColorEdit4(xorstr_("Name Color"), features::visuals::players::colors::username,
+            ImGui::ColorEdit4(xorstr_("Name Color"), features::visuals::players::colors::username,
                                   ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
             ImGui::Checkbox(xorstr_("Held Item"), &features::visuals::players::held_item);
-            if (features::visuals::players::held_item)
-                ImGui::ColorEdit4(xorstr_("Item Color"), features::visuals::players::colors::held_item,
+            ImGui::ColorEdit4(xorstr_("Item Color"), features::visuals::players::colors::held_item,
                                   ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
             ImGui::Checkbox(xorstr_("Health Bar"), &features::visuals::players::health_bar);
 
@@ -203,17 +196,13 @@ namespace unturned::overlay::menu {
             ImGui::Checkbox(xorstr_("3D Box"), &features::visuals::zombies::box_3d);
             ImGui::Checkbox(xorstr_("Follow Box"), &features::visuals::zombies::follow_box);
             ImGui::Checkbox(xorstr_("Filled Box"), &features::visuals::zombies::filled_box);
-            if (features::visuals::zombies::box || features::visuals::zombies::corner_box) {
-                ImGui::Spacing();
-                ImGui::ColorEdit4(xorstr_("Box Color"), features::visuals::zombies::colors::box,
-                                  ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
-            }
+            ImGui::Spacing();
+            ImGui::ColorEdit4(xorstr_("Box Color"), features::visuals::zombies::colors::box,
+                              ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
             ImGui::Checkbox(xorstr_("View Angles"), &features::visuals::zombies::view_angles);
-            if (features::visuals::zombies::view_angles) {
-                ImGui::Spacing();
-                ImGui::ColorEdit4(xorstr_("View Angle Color"), features::visuals::zombies::colors::view_angles,
-                                  ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
-            }
+            ImGui::Spacing();
+            ImGui::ColorEdit4(xorstr_("View Angle Color"), features::visuals::zombies::colors::view_angles,
+                              ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
             ImGui::SliderFloat(xorstr_("Bounds Expansion"), &features::visuals::zombies::expansion, 0.0f, 3.0f);
 
             ImGui::NextColumn();

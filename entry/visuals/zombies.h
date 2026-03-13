@@ -64,23 +64,51 @@ namespace unturned::entry::visuals {
         }
 
         if (features::visuals::zombies::box_3d) {
-            ImVec2 corners_2d[8];
-            bool all_visible = true;
+            uVec3 fwd_flat = {c.chest_forward.x, 0.f, c.chest_forward.z};
+            const float fwd_len = fwd_flat.Length();
 
-            for (int i = 0; i < 8; i++) {
-                uVec2 tmp;
-                if (!WorldToScreen(c.bounds.corners[i], tmp))
-                    all_visible = false;
-                corners_2d[i] = ImVec2(tmp.x, tmp.y);
+            if (fwd_len > 0.001f) {
+                fwd_flat = fwd_flat * (1.f / fwd_len);
+
+                const uVec3 world_up = {0.f, 1.f, 0.f};
+                const uVec3 right = world_up.Cross(fwd_flat).Normalized();
+
+                constexpr float half_w = 0.55f;
+                constexpr float half_d = 0.75f;
+                constexpr float half_h = 0.85f;
+
+                const uVec3 center = {c.eye_pos.x, c.eye_pos.y - half_h, c.eye_pos.z};
+
+                uVec3 world_corners[8] = {
+                    center - right * half_w - fwd_flat * half_d + world_up * half_h,
+                    center + right * half_w - fwd_flat * half_d + world_up * half_h,
+                    center + right * half_w + fwd_flat * half_d + world_up * half_h,
+                    center - right * half_w + fwd_flat * half_d + world_up * half_h,
+
+                    center - right * half_w - fwd_flat * half_d - world_up * half_h,
+                    center + right * half_w - fwd_flat * half_d - world_up * half_h,
+                    center + right * half_w + fwd_flat * half_d - world_up * half_h,
+                    center - right * half_w + fwd_flat * half_d - world_up * half_h,
+                };
+
+                ImVec2 screen_corners[8];
+                bool all_on = true;
+
+                for (int i = 0; i < 8; i++) {
+                    uVec2 tmp;
+                    if (!WorldToScreen(world_corners[i], tmp))
+                        all_on = false;
+                    screen_corners[i] = ImVec2(tmp.x, tmp.y);
+                }
+
+                if (all_on)
+                    ddraw::Draw3DBox(draw, screen_corners,
+                                     ImColor(
+                                         features::visuals::zombies::colors::box[0],
+                                         features::visuals::zombies::colors::box[1],
+                                         features::visuals::zombies::colors::box[2], 255.f
+                                     ), 1.f);
             }
-
-            if (all_visible)
-                ddraw::Draw3DBox(draw, corners_2d,
-                                 ImColor(
-                                     features::visuals::zombies::colors::box[0],
-                                     features::visuals::zombies::colors::box[1],
-                                     features::visuals::zombies::colors::box[2], 255.f
-                                 ), 1.f);
         }
 
         if (features::visuals::zombies::follow_box) {
@@ -93,11 +121,11 @@ namespace unturned::entry::visuals {
                 const uVec3 world_up = {0.f, 1.f, 0.f};
                 uVec3 right = world_up.Cross(fwd_flat).Normalized();
 
-                constexpr float half_w = 0.35f;
+                constexpr float half_w = 0.55f;
                 constexpr float half_h = 0.95f;
 
                 uVec3 foot = {c.eye_pos.x, c.eye_pos.y - (half_h * 2.f), c.eye_pos.z};
-
+                foot = foot - fwd_flat * 0.2f;
                 uVec3 world_corners[4] = {
                     foot + right * -half_w + world_up * (half_h * 2.f),
                     foot + right * half_w + world_up * (half_h * 2.f),

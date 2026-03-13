@@ -29,11 +29,11 @@
 
             namespace zombies {
                 bool draw_zombies = true;
-                bool box = true;
+                bool box = false;
                 bool corner_box = false;
                 bool box_3d = false;
-                bool follow_box = false;
-                bool filled_box = true;
+                bool follow_box = true;
+                bool filled_box = false;
                 bool distance = true;
                 bool health_bar = true;
                 bool view_angles = true;

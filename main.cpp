@@ -129,8 +129,6 @@ auto main(int argc, char *argv[]) -> int {
             Log::Message(Log::LogType::Success, xorstr_("Target Process Module UnityPlayer.dll 0x%llx"), 1, 1,
                          global::unity_player);
 
-
-            return 1;
         } else {
             Log::Message(Log::LogType::Information, xorstr_("[*] Debug Mode Loaded [*]"));
 

@@ -94,14 +94,13 @@ namespace unturned {
             }
         }
         void Draw3DBox(ImDrawList *draw, ImVec2 corners[8], ImColor color, float thickness = 1.f) {
-            static const int edges[12][2] = {
-                {0,1},{2,3},{4,5},{6,7},
-                {0,2},{1,3},{4,6},{5,7},
+            constexpr int edges[12][2] = {
+                {0,1},{1,2},{2,3},{3,0},
+                {4,5},{5,6},{6,7},{7,4},
                 {0,4},{1,5},{2,6},{3,7}
             };
-
-            for (auto &e : edges)
-                OutlineLine(draw, corners[e[0]], corners[e[1]], color, thickness);
+            for (const auto &e : edges)
+                draw->AddLine(corners[e[0]], corners[e[1]], color, thickness);
         }
 
         void DrawOrientedBox(ImDrawList *draw, ImVec2 corners[4], ImColor color, float thickness = 1.f) {

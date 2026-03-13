@@ -9,15 +9,17 @@ namespace unturned::entry::visuals {
         float box_height = c.bounds.bottom - c.bounds.top;
         float center_x = (c.bounds.left + c.bounds.right) * 0.5f;
 
+        ImColor _color = {255,0,0,255};
+        if (c.visible)
+            _color = {0,255,0,255};
+
         if (features::visuals::players::filled_box)
             ddraw::DrawFilledBox(c.bounds.left, c.bounds.top, box_width, box_height,
                                  ImColor(15.f, 15.f, 15.f, 155.f), 1.f);
 
         if (features::visuals::players::box)
             ddraw::DrawBox(c.bounds.left, c.bounds.top, box_width, box_height,
-                           ImColor(features::visuals::players::colors::box[0],
-                                   features::visuals::players::colors::box[1],
-                                   features::visuals::players::colors::box[2], 255.f), 1.f);
+                           _color, 1.f);
 
         if (features::visuals::players::corner_box)
             ddraw::DrawCorneredBox(c.bounds.left, c.bounds.top, box_width, box_height,
