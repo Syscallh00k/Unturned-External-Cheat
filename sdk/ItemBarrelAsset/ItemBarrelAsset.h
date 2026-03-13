@@ -2,7 +2,7 @@
 #define UNTURNED_ITEMBARRELASSET_H
 
 namespace unturned::sdk {
-    class ItemBarrelAsset final {
+    class ItemBarrelAsset {
     public:
         [[nodiscard]] auto GetBarrel() -> GameObject * {
             static std::uint64_t offset = NULL;

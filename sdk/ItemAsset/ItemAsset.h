@@ -73,6 +73,7 @@ namespace unturned::sdk {
 
             return (structs::ESlotType) drv->Read<int>((std::uint64_t) this + offset);
         }
+
         [[nodiscard]] auto GetItem() -> GameObject * {
             static std::uint64_t offset = NULL;
 
@@ -86,7 +87,7 @@ namespace unturned::sdk {
             if (!ret)
                 return {};
 
-            return (GameObject*)drv->Read<std::uint64_t>(ret + 0x10);
+            return (GameObject *) drv->Read<std::uint64_t>(ret + 0x10);
         }
     };
 }

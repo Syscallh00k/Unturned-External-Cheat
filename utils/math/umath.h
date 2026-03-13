@@ -198,28 +198,34 @@ namespace unturned {
         uintptr_t object;
     };
 
+    camera_t camera;
+    SRWLOCK  camera_mtx = SRWLOCK_INIT;
+
     uVec3 uVec3::operator*(float rhs) const { return {x * rhs, y * rhs, z * rhs}; }
 
-    camera_t camera;
-
     auto WorldToScreen(const uVec3 &entity_position, uVec2 &screen_position) -> bool {
-        auto transform = uVec3{camera.matrix._14, camera.matrix._24, camera.matrix._34};
-        auto right = uVec3{camera.matrix._11, camera.matrix._21, camera.matrix._31};
-        auto up = uVec3{camera.matrix._12, camera.matrix._22, camera.matrix._32};
+        camera_t cam;
+        AcquireSRWLockShared(&camera_mtx);
+        cam = camera;
+        ReleaseSRWLockShared(&camera_mtx);
 
-        auto w = transform.Dot(entity_position) + camera.matrix._44;
+        auto transform = uVec3{cam.matrix._14, cam.matrix._24, cam.matrix._34};
+        auto right     = uVec3{cam.matrix._11, cam.matrix._21, cam.matrix._31};
+        auto up        = uVec3{cam.matrix._12, cam.matrix._22, cam.matrix._32};
+
+        auto w   = transform.Dot(entity_position) + cam.matrix._44;
         auto pos = uVec2{
-            right.Dot(entity_position) + camera.matrix._41,
-            up.Dot(entity_position) + camera.matrix._42
+            right.Dot(entity_position) + cam.matrix._41,
+            up.Dot(entity_position)    + cam.matrix._42
         };
 
         bool ret = true;
+        if (w < 0.098f) ret = false;
 
-        if (w < 0.098f)
-            ret = false;
-
-        screen_position = uVec2((global::screen_size.x / 2) * (1 + pos.x / w),
-                                (global::screen_size.y / 2) * (1 - pos.y / w));
+        screen_position = uVec2(
+            (global::screen_size.x / 2) * (1 + pos.x / w),
+            (global::screen_size.y / 2) * (1 - pos.y / w)
+        );
 
         if (screen_position.x > global::screen_size.x || screen_position.y > global::screen_size.y)
             ret = false;
@@ -246,5 +252,6 @@ namespace unturned {
             return {0, 0, 0, 0};
         }
     };
+
 }
 #endif //UNTURNED_UMATH_H

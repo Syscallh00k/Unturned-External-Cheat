@@ -1,36 +1,33 @@
 #ifndef UNTURNED_PLAYERINPUT_H
 #define UNTURNED_PLAYERINPUT_H
 
-namespace unturned {
-    namespace sdk {
-        class PlayerInput final {
-        public:
-            auto GetTick() -> float {
-                static std::uint64_t offset = NULL;
+namespace unturned::sdk {
+    class PlayerInput {
+    public:
+        auto GetTick() -> float {
+            static std::uint64_t offset = NULL;
 
-                if (!(std::uint64_t) this)
-                    return {};
+            if (!(std::uint64_t) this)
+                return {};
 
-                if (!offset) {
-                    offset = classes::player_input->FindField(xorstr_("_tick"))->Offset();
-                }
-                return drv->Read<float>((std::uint64_t) this + offset);
+            if (!offset) {
+                offset = classes::player_input->FindField(xorstr_("_tick"))->Offset();
+            }
+            return drv->Read<float>((std::uint64_t) this + offset);
+        }
+
+        auto SetTick(float tick) -> void {
+            static std::uint64_t offset = NULL;
+
+            if (!(std::uint64_t) this)
+                return;
+
+            if (!offset) {
+                offset = classes::player_input->FindField(xorstr_("_tick"))->Offset();
             }
 
-            auto SetTick(float tick) -> void {
-                static std::uint64_t offset = NULL;
-
-                if (!(std::uint64_t) this)
-                    return;
-
-                if (!offset) {
-                    offset = classes::player_input->FindField(xorstr_("_tick"))->Offset();
-                }
-
-                drv->Write<float>((std::uint64_t) this + offset, tick);
-            }
-        };
-    }
+            drv->Write<float>((std::uint64_t) this + offset, tick);
+        }
+    };
 }
-
 #endif //UNTURNED_PLAYERINPUT_H

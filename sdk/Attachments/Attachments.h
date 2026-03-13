@@ -2,7 +2,7 @@
 #define UNTURNED_ATTACHMENTS_H
 
 namespace unturned::sdk {
-    class Attachment final {
+    class Attachment {
     public:
         [[nodiscard]] auto GetAimHook() -> TransformInternal {
             static std::uint64_t offset = NULL;

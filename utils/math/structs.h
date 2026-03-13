@@ -366,8 +366,8 @@ namespace unturned {
                 0, 2, 6, 5, 8, 7, 13, 17, 12, 16, 23
             };
 
-            std::array<int, 11> player_bones = {
-                27, 9, 6, 10, 16, 19, 15, 18, 11, 23, 22
+            std::array<int, 12> player_bones = {
+                27, 9, 6, 10, 16, 19, 15, 18, 11, 23, 22, 35
             };
 
             std::array<int, 3> animal_bones = {
@@ -419,6 +419,8 @@ namespace unturned {
             Right_Hand = 7,
             Neck = 49,
             Skull = 22,
+            top_head = 35,
+            weapon_barrel = 67
         };
     }
 }

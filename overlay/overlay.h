@@ -6,8 +6,7 @@
 
 extern LRESULT ImGui_ImplWin32_WndProcHandler(HWND, UINT, WPARAM, LPARAM);
 
-namespace unturned {
-    namespace overlay {
+namespace unturned::overlay {
         IDirect3D9Ex *p_Object = nullptr;
         IDirect3DDevice9Ex *p_Device = nullptr;
         D3DPRESENT_PARAMETERS p_Params = {0};
@@ -415,6 +414,4 @@ namespace unturned {
             return Message.wParam;
         }
     }
-}
-
 #endif //UNTURNED_OVERLAY_H

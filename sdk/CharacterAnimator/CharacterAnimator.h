@@ -2,7 +2,7 @@
 #define UNTURNED_CHARACTERANIMATOR_H
 
 namespace unturned::sdk {
-    class CharacterAnimator final {
+    class CharacterAnimator {
     public:
         [[nodiscard]] auto GetLeftShoulder() -> TransformInternal {
             static std::uint64_t offset = NULL;

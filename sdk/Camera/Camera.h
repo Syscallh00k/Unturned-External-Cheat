@@ -2,7 +2,7 @@
 #define UNTURNED_CAMERA_H
 
 namespace unturned::sdk {
-    class Camera final {
+    class Camera {
     public:
         auto GetPosition() -> uVec3 {
             if (!(std::uint64_t) this)

@@ -2,7 +2,7 @@
 #define UNTURNED_ANIMALMANAGER_H
 
 namespace unturned::sdk {
-    class AnimalManager final {
+    class AnimalManager {
     public:
         [[nodiscard]] auto GetAnimals() -> List * {
             if (!(std::uint64_t) this)

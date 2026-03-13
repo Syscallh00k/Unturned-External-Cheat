@@ -2,7 +2,7 @@
 #define UNTURNED_ITEMMANAGER_H
 
 namespace unturned::sdk {
-    class ItemManager final {
+    class ItemManager {
     public:
         [[nodiscard]] auto GetItemRegion() -> List * {
             if (!(std::uint64_t) this)

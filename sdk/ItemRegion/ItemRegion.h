@@ -2,7 +2,7 @@
 #define UNTURNED_ITEMREGION_H
 
 namespace unturned::sdk {
-    class ItemRegion final {
+    class ItemRegion {
     public:
         [[nodiscard]] auto GetItemList() -> List * {
             static std::uint64_t offset = NULL;

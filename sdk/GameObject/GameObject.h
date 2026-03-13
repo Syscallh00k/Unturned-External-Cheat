@@ -2,7 +2,7 @@
 #define UNTURNED_GAMEOBJECT_H
 
 namespace unturned::sdk {
-    class GameObject final {
+    class GameObject {
     public:
         [[nodiscard]] auto GetTransform() -> TransformInternal {
             if (!(std::uint64_t) this)

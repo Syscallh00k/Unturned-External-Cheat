@@ -8,10 +8,10 @@ namespace unturned::entry::visuals {
         float box_width = c.bounds.right - c.bounds.left;
         float box_height = c.bounds.bottom - c.bounds.top;
         float center_x = (c.bounds.left + c.bounds.right) * 0.5f;
-
-        ImColor _color = {255,0,0,255};
+        printf("pp\n");
+        ImColor _color = {255, 0, 0, 255};
         if (c.visible)
-            _color = {0,255,0,255};
+            _color = {0, 255, 0, 255};
 
         if (features::visuals::players::filled_box)
             ddraw::DrawFilledBox(c.bounds.left, c.bounds.top, box_width, box_height,

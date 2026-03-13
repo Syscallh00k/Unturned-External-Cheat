@@ -2,7 +2,7 @@
 #define UNTURNED_ITEMDATA_H
 
 namespace unturned::sdk {
-    class ItemData final {
+    class ItemData {
     public:
         auto GetInstanceID() -> int16_t {
             static std::uint64_t offset = NULL;

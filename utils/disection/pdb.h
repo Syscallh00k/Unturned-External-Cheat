@@ -5,7 +5,6 @@ namespace unturned::dissembler::pdb {
     class PDBResolver {
         HANDLE process = INVALID_HANDLE_VALUE;
         std::uint64_t module = NULL;
-
     public:
         [[nodiscard]] auto Load(const wchar_t *dll, const wchar_t *search) noexcept
             -> bool {

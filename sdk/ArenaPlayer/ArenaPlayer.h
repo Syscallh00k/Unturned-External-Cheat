@@ -2,7 +2,7 @@
 #define UNTURNED_ARENAPLAYER_H
 
 namespace unturned::sdk {
-    class ArenaPlayer final {
+    class ArenaPlayer {
     public:
         [[nodiscard]] auto GetSteamPlayer() -> SteamPlayer * {
             static std::uint64_t offset = NULL;

@@ -2,7 +2,7 @@
 #define UNTURNED_ANIMAL_H
 
 namespace unturned::sdk {
-    class Animal final {
+    class Animal {
     public:
         [[nodiscard]] auto GetSkeleton() -> TransformInternal {
             static std::uint64_t offset = NULL;

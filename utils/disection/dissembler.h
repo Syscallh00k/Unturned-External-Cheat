@@ -140,7 +140,8 @@ namespace unturned::dissembler {
         }
 
     public:
-        auto Load(const std::string &dll_path, const std::string &pdb_search_path, uint64_t fake_base = 0x10000000) -> bool {
+        auto Load(const std::string &dll_path, const std::string &pdb_search_path,
+                  uint64_t fake_base = 0x10000000) -> bool {
             process = GetCurrentProcess();
 
             SymSetOptions(SYMOPT_UNDNAME | SYMOPT_LOAD_LINES | SYMOPT_EXACT_SYMBOLS | SYMOPT_DEBUG);
@@ -165,12 +166,15 @@ namespace unturned::dissembler {
             IMAGEHLP_MODULE64 mod_info = {};
             mod_info.SizeOfStruct = sizeof(IMAGEHLP_MODULE64);
             if (SymGetModuleInfo64(process, module_base, &mod_info)) {
-                Log::Message(Log::Information, xorstr_("PDBResolver: sym type = %d (4=PDB, 3=PDB_no_type_info, 2=COFF, 1=export)"), 1, 1, mod_info.SymType);
+                Log::Message(Log::Information,
+                             xorstr_("PDBResolver: sym type = %d (4=PDB, 3=PDB_no_type_info, 2=COFF, 1=export)"), 1, 1,
+                             mod_info.SymType);
                 Log::Message(Log::Information, xorstr_("PDBResolver: loaded PDB '%s'"), 1, 1, mod_info.LoadedPdbName);
             }
 
             if (mod_info.SymType != SymPdb) {
-                Log::Message(Log::Error, xorstr_("PDBResolver: PDB not loaded — fell back to exports. Check pdb_search_path and that the PDB GUID matches the DLL."));
+                Log::Message(Log::Error, xorstr_(
+                                 "PDBResolver: PDB not loaded — fell back to exports. Check pdb_search_path and that the PDB GUID matches the DLL."));
                 SymUnloadModule64(process, module_base);
                 SymCleanup(process);
                 initialized = false;
@@ -182,7 +186,8 @@ namespace unturned::dissembler {
             return true;
         }
 
-        auto LoadWithExplicitPDB(const std::string &dll_path, const std::string &pdb_path, uint64_t fake_base = 0x10000000) -> bool {
+        auto LoadWithExplicitPDB(const std::string &dll_path, const std::string &pdb_path,
+                                 uint64_t fake_base = 0x10000000) -> bool {
             process = GetCurrentProcess();
 
             SymSetOptions(SYMOPT_UNDNAME | SYMOPT_LOAD_LINES | SYMOPT_DEBUG | 0x40 | SYMOPT_IGNORE_IMAGEDIR);
@@ -213,11 +218,13 @@ namespace unturned::dissembler {
             mod_info.SizeOfStruct = sizeof(IMAGEHLP_MODULE64);
             SymGetModuleInfo64(process, module_base, &mod_info);
 
-            Log::Message(Log::Information, xorstr_("PDBResolver: sym type = %d (3=PDB, 4=export fallback)"), 1, 1, mod_info.SymType);
+            Log::Message(Log::Information, xorstr_("PDBResolver: sym type = %d (3=PDB, 4=export fallback)"), 1, 1,
+                         mod_info.SymType);
             Log::Message(Log::Information, xorstr_("PDBResolver: loaded PDB '%s'"), 1, 1, mod_info.LoadedPdbName);
 
             if (mod_info.SymType != SymPdb) {
-                Log::Message(Log::Error, xorstr_("PDBResolver: failed to load PDB, sym type = %d"), 1, 1, mod_info.SymType);
+                Log::Message(Log::Error, xorstr_("PDBResolver: failed to load PDB, sym type = %d"), 1, 1,
+                             mod_info.SymType);
                 SymUnloadModule64(process, module_base);
                 SymCleanup(process);
                 initialized = false;
@@ -261,7 +268,8 @@ namespace unturned::dissembler {
                            [](SYMBOL_INFO *sym, ULONG, void *user) -> BOOL {
                                auto *self = static_cast<PDBResolver *>(user);
                                uint32_t rva = static_cast<uint32_t>(sym->Address - self->module_base);
-                               Log::Message(Log::Information, xorstr_("  [SYM] %-80s  RVA: 0x%X"), 1, 1, sym->Name, rva);
+                               Log::Message(Log::Information, xorstr_("  [SYM] %-80s  RVA: 0x%X"), 1, 1, sym->Name,
+                                            rva);
                                return TRUE;
                            },
                            this);
@@ -271,10 +279,10 @@ namespace unturned::dissembler {
             SymEnumSymbols(process, module_base, nullptr, EnumSymbolsCallback, this);
         }
 
-        auto SearchSymbols(const std::string &wildcard) -> std::vector<std::pair<std::string, uint32_t>> {
+        auto SearchSymbols(const std::string &wildcard) -> std::vector<std::pair<std::string, uint32_t> > {
             struct Ctx {
                 uint64_t base;
-                std::vector<std::pair<std::string, uint32_t>> results;
+                std::vector<std::pair<std::string, uint32_t> > results;
             };
 
             Ctx ctx{module_base, {}};
@@ -517,7 +525,7 @@ namespace unturned::dissembler {
     }
 
     auto GetFunction(const std::string &dll_path, const std::string &pdb_path,
-                        const std::string &symbol_name) -> std::uint64_t {
+                     const std::string &symbol_name) -> std::uint64_t {
         PDBResolver pdb;
         if (!pdb.LoadWithExplicitPDB(dll_path, pdb_path))
             return 0;
@@ -534,7 +542,7 @@ namespace unturned::dissembler {
     }
 
     auto GetVariable(const std::string &dll_path, const std::string &pdb_path,
-                        const std::string &var_name) -> std::uint64_t {
+                     const std::string &var_name) -> std::uint64_t {
         PDBResolver pdb;
         if (!pdb.LoadWithExplicitPDB(dll_path, pdb_path))
             return 0;

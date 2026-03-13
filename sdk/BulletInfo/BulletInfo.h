@@ -2,7 +2,7 @@
 #define UNTURNED_BULLETINFO_H
 
 namespace unturned::sdk {
-    class BulletInfo final {
+    class BulletInfo {
     public:
         auto GetOrigin() -> uVec3 {
             static std::uint64_t offset = NULL;

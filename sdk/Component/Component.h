@@ -2,7 +2,7 @@
 #define UNTURNED_COMPONENT_H
 
 namespace unturned::sdk {
-    class Component final {
+    class Component {
     public:
         auto GetBase() -> std::uint64_t {
             if (!(std::uint64_t) this)

@@ -2,7 +2,7 @@
 #define UNTURNED_CSTEAMID_H
 
 namespace unturned::sdk {
-    class CSteamID final {
+    class CSteamID {
     public:
         auto GetSteamID() -> std::uint64_t {
             if (!(std::uint64_t) this)

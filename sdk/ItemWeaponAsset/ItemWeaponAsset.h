@@ -1,66 +1,61 @@
 #ifndef UNTURNED_ITEMWEAPONASSET_H
 #define UNTURNED_ITEMWEAPONASSET_H
-#include "../ItemAsset/ItemAsset.h"
 
-namespace unturned {
-    namespace sdk {
-        class ItemWeaponAsset : public ItemAsset {
-        public:
-            auto SetAllowFleshFx(bool flesh_fx) -> void {
-                static std::uint64_t offset = NULL;
+namespace unturned::sdk {
+    class ItemWeaponAsset : public ItemAsset {
+    public:
+        auto SetAllowFleshFx(bool flesh_fx) -> void {
+            static std::uint64_t offset = NULL;
 
-                if (!(std::uint64_t) this)
-                    return;
+            if (!(std::uint64_t) this)
+                return;
 
-                if (!offset) {
-                    offset = classes::weapon_asset->FindField(xorstr_("<allowFleshFx>k__BackingField"))->Offset();
-                }
-
-                drv->Write<bool>((std::uint64_t) this + offset, flesh_fx);
+            if (!offset) {
+                offset = classes::weapon_asset->FindField(xorstr_("<allowFleshFx>k__BackingField"))->Offset();
             }
 
-            auto SetBypassAllowedToDamagePlayer(bool bypass) -> void {
-                static std::uint64_t offset = NULL;
+            drv->Write<bool>((std::uint64_t) this + offset, flesh_fx);
+        }
 
-                if (!(std::uint64_t) this)
-                    return;
+        auto SetBypassAllowedToDamagePlayer(bool bypass) -> void {
+            static std::uint64_t offset = NULL;
 
-                if (!offset) {
-                    offset = classes::weapon_asset->FindField(xorstr_("<bypassAllowedToDamagePlayer>k__BackingField"))->
-                            Offset();
-                }
+            if (!(std::uint64_t) this)
+                return;
 
-                drv->Write<bool>((std::uint64_t) this + offset, bypass);
+            if (!offset) {
+                offset = classes::weapon_asset->FindField(xorstr_("<bypassAllowedToDamagePlayer>k__BackingField"))->
+                        Offset();
             }
 
-            auto SetDurability(float durability) -> void {
-                static std::uint64_t offset = NULL;
+            drv->Write<bool>((std::uint64_t) this + offset, bypass);
+        }
 
-                if (!(std::uint64_t) this)
-                    return;
+        auto SetDurability(float durability) -> void {
+            static std::uint64_t offset = NULL;
 
-                if (!offset) {
-                    offset = classes::weapon_asset->FindField(xorstr_("durability"))->Offset();
-                }
+            if (!(std::uint64_t) this)
+                return;
 
-                drv->Write<float>((std::uint64_t) this + offset, durability);
+            if (!offset) {
+                offset = classes::weapon_asset->FindField(xorstr_("durability"))->Offset();
             }
 
-            auto SetRange(float range) -> void {
-                static std::uint64_t offset = NULL;
+            drv->Write<float>((std::uint64_t) this + offset, durability);
+        }
 
-                if (!(std::uint64_t) this)
-                    return;
+        auto SetRange(float range) -> void {
+            static std::uint64_t offset = NULL;
 
-                if (!offset) {
-                    offset = classes::weapon_asset->FindField(xorstr_("range"))->Offset();
-                }
+            if (!(std::uint64_t) this)
+                return;
 
-                drv->Write<float>((std::uint64_t) this + offset, range);
+            if (!offset) {
+                offset = classes::weapon_asset->FindField(xorstr_("range"))->Offset();
             }
-        };
-    }
+
+            drv->Write<float>((std::uint64_t) this + offset, range);
+        }
+    };
 }
-
-
 #endif //UNTURNED_ITEMWEAPONASSET_H

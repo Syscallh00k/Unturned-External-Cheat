@@ -3,7 +3,7 @@
 
 namespace unturned {
     namespace sdk {
-        class UseableGun final {
+        class UseableGun {
         public:
             [[nodiscard]] auto GetBullets() -> List * {
                 static std::uint64_t offset = NULL;

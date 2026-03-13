@@ -56,6 +56,7 @@ namespace unturned {
         std::uint16_t process_id;
         std::string item_data;
         bool skip_sleep = false;
+
     }
 
     auto uSleep(float ms) -> void {

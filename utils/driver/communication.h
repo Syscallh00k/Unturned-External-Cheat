@@ -282,7 +282,7 @@ namespace unturned {
         }
 
         template<typename T>
-        [[nodiscard]] std::vector<T> Read_vec(uint64_t address, size_t count) {
+        [[nodiscard]] std::vector<T> ReadVec(uint64_t address, size_t count) {
             std::vector<T> buffer(count);
             size_t bytes = count * sizeof(T);
 
@@ -290,6 +290,27 @@ namespace unturned {
                 ReadProcessMemory(target_module, (LPVOID) address, buffer.data(), bytes, nullptr);
             else
                 ReadMemory(address, buffer.data(), bytes);
+
+            return buffer;
+        }
+
+        template<typename T>
+        [[nodiscard]] std::vector<T> ReadList(uint64_t address, size_t count) {
+            std::vector<T> buffer(count);
+
+            if (!address)
+                return buffer;
+
+            uintptr_t first = Read<uintptr_t>(address + 0x10);
+            if (!first)
+                return buffer;
+
+            size_t bytes = count * sizeof(T);
+
+            if (debug)
+                ReadProcessMemory(target_module, (LPVOID) (first + 0x20), buffer.data(), bytes, nullptr);
+            else
+                ReadMemory(first + 0x20, buffer.data(), bytes);
 
             return buffer;
         }

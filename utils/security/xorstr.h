@@ -115,8 +115,8 @@ namespace jm {
                                       std::index_sequence<Indices...>) noexcept
             : _storage{
                 ::jm::detail::load_from_reg(
-                    (std::integral_constant<std::uint64_t, detail::load_xored_str8<Size>(Keys, Indices, l())>
-                        ::value))...
+                    (std::integral_constant<std::uint64_t, detail::load_xored_str8 < Size>(Keys, Indices, l()) >
+                     ::value))...
             } {
         }
 

@@ -2,7 +2,7 @@
 #define UNTURNED_ANIMALASSET_H
 
 namespace unturned::sdk {
-    class AnimalAsset final {
+    class AnimalAsset {
     public:
         auto GetAnimalName() -> std::string {
             static std::uint64_t offset = NULL;

@@ -383,7 +383,7 @@ namespace unturned::overlay::menu {
 
             Header(xorstr_("PLAYER"), col1);
             ImGui::Checkbox(xorstr_("Bypass Integrity Checks"), &features::misc::bypass_integrity);
-            ImGui::Checkbox(xorstr_("Infinite Stamina"), &features::misc::infinite_stamina);
+            ImGui::Checkbox(xorstr_("Infinite Stamina (OFFLINE ONLY)"), &features::misc::infinite_stamina);
             ImGui::Checkbox(xorstr_("Free Cam"), &features::misc::free_cam);
 
             ImGui::NextColumn();

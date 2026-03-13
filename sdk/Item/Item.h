@@ -2,7 +2,7 @@
 #define UNTURNED_ITEM_H
 
 namespace unturned::sdk {
-    class Item final {
+    class Item {
     public:
         [[nodiscard]] auto SortItem() -> structs::ItemSorted {
             structs::ItemSorted sorted{};
