@@ -8,6 +8,7 @@
 #include <iostream>
 #include <cstdint>
 #include <filesystem>
+#include <unordered_set>
 #include <winternl.h>
 #include <TlHelp32.h>
 #include <thread>
@@ -73,7 +74,7 @@ namespace unturned {
 #include "math/umath.h"
 #include "driver/communication.h"
 #include "disection/pdb.h"
-#include "disection/dissembler.h"
+#include "disection/disassembler.h"
 #include "math/structs.h"
 #include "disection/mono.h"
 #include "disection/dumper.h"

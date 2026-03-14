@@ -9,9 +9,9 @@ namespace unturned::sdk {
             sorted.id = this->GetID();
             sorted.amount = this->GetAmount();
             sorted.durability = this->GetDurability();
-            sorted.name = xorstr_("Unknown");
-            sorted.rarity = xorstr_("None");
-            sorted.type = xorstr_("None");
+            sorted.name = "Unknown";
+            sorted.rarity = "None";
+            sorted.type = "None";
 
             if (global::item_data.empty() || sorted.id == 0)
                 return sorted;

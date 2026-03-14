@@ -1,7 +1,7 @@
 #ifndef UNTURNED_DISSEMBLER_H
 #define UNTURNED_DISSEMBLER_H
 
-namespace unturned::dissembler {
+namespace unturned::disassembler {
     [[nodiscard]] auto GetProcessPath() noexcept -> std::string {
         HANDLE process_handle = OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, FALSE,
                                             (DWORD) global::process_id);

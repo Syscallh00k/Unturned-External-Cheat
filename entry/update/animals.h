@@ -35,6 +35,16 @@ namespace unturned::entry::update {
                     c.distance = distance;
                     c.health = animal->GetHealth();
 
+                    if (features::visuals::animals::chams) {
+                        sdk::SkinnedMeshRenderer *f_renderer = animal->GetFirstRenderer();
+                        sdk::SkinnedMeshRenderer *s_renderer = animal->GetFirstRenderer();
+
+                        std::uint64_t mat_id = features::visuals::animals::material_id;
+
+                        f_renderer->SetMaterial(mat_id);
+                        s_renderer->SetMaterial(mat_id);
+                    }
+
                     sdk::AnimalAsset *asset = animal->GetAnimalAsset();
                     if (asset) c.name = asset->GetAnimalName();
 

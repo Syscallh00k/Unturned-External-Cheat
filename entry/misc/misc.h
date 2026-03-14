@@ -5,22 +5,59 @@ namespace unturned::misc {
     auto Update() -> void {
         if (!sdk::InGame()) return;
 
-        sdk::PlayerLook *l_look = sdk::local_player->GetLook();
-        if (!l_look) return;
-
         sdk::PlayerAnimator *l_animator = sdk::local_player->GetAnimator();
         if (!l_animator) return;
 
+        sdk::PlayerEquipment *equipment = sdk::local_player->GetEquipment();
+
+        sdk::ItemGunAsset *gun = equipment->GetGunAsset();
+
+
+        if (features::visuals::players::local_player::chams) {
+            sdk::SkinnedMeshRenderer *ft_skin = l_animator->GetThirdRendererFirst();
+            sdk::SkinnedMeshRenderer *st_skin = l_animator->GetThirdRendererSecond();
+
+            std::uint64_t mat_id = features::visuals::players::local_player::material_id;
+            ft_skin->SetMaterial(mat_id);
+            st_skin->SetMaterial(mat_id);
+        }
+
+
+        if (features::visuals::players::local_player::weapon_chams) {
+            std::vector<sdk::SkinnedMeshRenderer *> f_list = equipment->GetFirstModel().FindComponentsByName<
+                sdk::SkinnedMeshRenderer *>(xorstr_("MeshRenderer"));
+            std::vector<sdk::SkinnedMeshRenderer *> t_list = equipment->GetThirdModel().FindComponentsByName<
+                sdk::SkinnedMeshRenderer *>(xorstr_("MeshRenderer"));
+
+            std::uint64_t mat_id = features::visuals::players::local_player::weapon_material_id;
+
+
+            for (const auto &renderer: f_list) {
+                renderer->SetMaterial(mat_id);
+            }
+
+            for (const auto &renderer: t_list) {
+                renderer->SetMaterial(mat_id);
+            }
+        }
+
+
+        sdk::PlayerLook *l_look = sdk::local_player->GetLook();
+        if (!l_look) return;
+
         if (features::misc::no_scopesway)
             l_animator->SetScopeSway(uVec3(0, 0, 0));
-
         if (features::misc::fov_changer)
             l_look->SetFOV(features::misc::fov_value);
+
+        if (features::visuals::players::local_player::hand_chams) {
+            sdk::SkinnedMeshRenderer *f_skin = l_animator->GetFirstRenderer();
+            f_skin->SetMaterial(features::visuals::players::local_player::hand_material_id);
+        }
 
         if (features::misc::free_cam)
             l_look->SetFreecam(GetAsyncKeyState(0x06) != 0);
 
-        sdk::PlayerEquipment *equipment = sdk::local_player->GetEquipment();
         if (equipment) {
             sdk::UseableGun *useable_gun = equipment->GetUseableGun();
 
@@ -38,7 +75,6 @@ namespace unturned::misc {
                     useable_gun->SetIsSprinting(false);
             }
 
-            sdk::ItemGunAsset *gun = equipment->GetGunAsset();
             if (gun) {
                 if (features::misc::no_recoil) {
                     gun->SetRecoilCrouch(0.0f);
@@ -59,7 +95,6 @@ namespace unturned::misc {
                     gun->SetSpreadProne(0.0f);
                     gun->SetSpreadSwimming(0.0f);
                 }
-                auto comps = gun->GetProjectile()->get_components();
 
                 if (features::misc::instant_hit) {
                     gun->SetBulletGravityMultiplier(0.0f);

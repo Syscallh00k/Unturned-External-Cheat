@@ -195,6 +195,46 @@ namespace unturned::sdk {
             return (SkinnedMeshRenderer *) drv->Read<std::uint64_t>(ret + 0x10);
         }
 
+        [[nodiscard]] auto GetSkinnedMeshRendererOne() -> SkinnedMeshRenderer * {
+            static std::uint64_t offset = NULL;
+
+            if (!(std::uint64_t) this)
+                return {};
+
+            if (!offset)
+                offset = classes::zombie->FindField(xorstr_("renderer_0"))->Offset();
+
+            std::uint64_t managed = drv->Read<std::uint64_t>((std::uint64_t) this + offset);
+            if (!managed)
+                return {};
+
+            std::uint64_t native = drv->Read<std::uint64_t>(managed + 0x10);
+            if (!native)
+                return {};
+
+            return reinterpret_cast<SkinnedMeshRenderer *>(native);
+        }
+
+        [[nodiscard]] auto GetSkinnedMeshRendererTwo() -> SkinnedMeshRenderer * {
+            static std::uint64_t offset = NULL;
+
+            if (!(std::uint64_t) this)
+                return {};
+
+            if (!offset)
+                offset = classes::zombie->FindField(xorstr_("renderer_1"))->Offset();
+
+            std::uint64_t managed = drv->Read<std::uint64_t>((std::uint64_t) this + offset);
+            if (!managed)
+                return {};
+
+            std::uint64_t native = drv->Read<std::uint64_t>(managed + 0x10);
+            if (!native)
+                return {};
+
+            return reinterpret_cast<SkinnedMeshRenderer *>(native);
+        }
+
         [[nodiscard]] auto GetBounds(float expansion = 2.5f) -> BoxBounds {
             BoxBounds ret = {FLT_MAX, -FLT_MAX, FLT_MAX, -FLT_MAX};
 
@@ -204,7 +244,7 @@ namespace unturned::sdk {
             uVec3 root_pos = this->GetLastUpdatedPosition();
             if (root_pos.IsZero()) return BoxBounds::null();
 
-            for (int i = 0; i < (int)structs::BoundBones::zombie_bones.size(); i++) {
+            for (int i = 0; i < (int) structs::BoundBones::zombie_bones.size(); i++) {
                 auto j = structs::BoundBones::zombie_bones[i];
                 TransformInternal transform = skeleton.GetBoneByIndex(j);
                 uVec3 position = transform.Position();
@@ -215,21 +255,21 @@ namespace unturned::sdk {
                 uVec2 screen;
                 if (!WorldToScreen(position, screen)) continue;
 
-                if (screen.x < ret.left)   ret.left   = screen.x;
-                if (screen.x > ret.right)  ret.right  = screen.x;
-                if (screen.y < ret.top)    ret.top    = screen.y;
+                if (screen.x < ret.left) ret.left = screen.x;
+                if (screen.x > ret.right) ret.right = screen.x;
+                if (screen.y < ret.top) ret.top = screen.y;
                 if (screen.y > ret.bottom) ret.bottom = screen.y;
                 ret.on_screen = true;
             }
 
-            if (!ret.on_screen)    return BoxBounds::null();
-            if (ret.left == FLT_MAX  || ret.right == -FLT_MAX ||
-                ret.top  == FLT_MAX  || ret.bottom == -FLT_MAX)
+            if (!ret.on_screen) return BoxBounds::null();
+            if (ret.left == FLT_MAX || ret.right == -FLT_MAX ||
+                ret.top == FLT_MAX || ret.bottom == -FLT_MAX)
                 return BoxBounds::null();
 
-            ret.left   -= expansion;
-            ret.right  += expansion;
-            ret.top    -= expansion;
+            ret.left -= expansion;
+            ret.right += expansion;
+            ret.top -= expansion;
             ret.bottom += expansion;
 
             return ret;

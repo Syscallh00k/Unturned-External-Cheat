@@ -5,10 +5,15 @@
 
 #include "Transform/Transform.h"
 #include "List/List.h"
+#include "Array/Array.h"
+#include "Material/Material.h"
+#include "Material/MaterialManager.h"
+#include "Mesh/Mesh.h"
 #include "Component/Component.h"
-#include "GameObject/GameObject.h"
 #include "Camera/Camera.h"
 #include "AnimalAsset/AnimalAsset.h"
+#include "SkinnedMeshRenderer/SkinnedMeshRenderer.h"
+#include "GameObject/GameObject.h"
 #include "Animal/Animal.h"
 #include "AnimalManager/AnimalManager.h"
 #include "CSteamID/CSteamID.h"
@@ -33,7 +38,6 @@
 #include "PlayerMovement/PlayerMovement.h"
 #include "PlayerInventory/PlayerInventory.h"
 #include "PlayerInput/PlayerInput.h"
-#include "SkinnedMeshRenderer/SkinnedMeshRenderer.h"
 #include "PlayerInteract/PlayerInteract.h"
 #include "ItemManager/ItemManager.h"
 #include "PlayerLife/PlayerLife.h"
@@ -41,6 +45,8 @@
 #include "PlayerStance/PlayerStance.h"
 #include "CharacterAnimator/CharacterAnimator.h"
 #include "PlayerAnimator/PlayerAnimator.h"
+#include "HumanClothes/HumanClothes.h"
+#include "PlayerClothing/PlayerClothing.h"
 #include "Player/Player.h"
 #include "Zombie/Zombie.h"
 #include "SteamPlayerID/SteamPlayerID.h"
@@ -57,6 +63,8 @@ namespace unturned::sdk {
             BoxBounds bounds;
             uVec3 base_pos;
             uVec3 head_pos;
+            uVec3 chest_pos;
+            uVec3 chest_forward;
             float distance;
             std::string username;
             int health;
@@ -64,7 +72,7 @@ namespace unturned::sdk {
             uVec3 eye_forward;
             std::string held_item_name;
             bool visible;
-            Player* pointer;
+            SteamPlayer *pointer;
         };
 
         struct ZombieCache {
@@ -79,7 +87,7 @@ namespace unturned::sdk {
             uVec3 chest_pos;
             uVec3 chest_forward;
             bool visible;
-            Zombie* pointer;
+            Zombie *pointer;
         };
 
         struct AnimalCache {
@@ -88,7 +96,7 @@ namespace unturned::sdk {
             float distance;
             int health;
             std::string name;
-            Animal* animal;
+            Animal *animal;
         };
 
         struct ItemCache {
@@ -110,6 +118,8 @@ namespace unturned::sdk {
 
         SRWLOCK l_cache_mtx;
         std::vector<ItemCache> l_cache;
+
+        MaterialManager mmat;
     }
 
     Provider *provider = nullptr;
@@ -123,7 +133,7 @@ namespace unturned::sdk {
     AnimalManager *animal_manager = nullptr;
     LevelLighting *level_lighting = nullptr;
 
-    [[nodiscord]] auto InGame() -> bool {
+    [[nodiscard]] auto InGame() -> bool {
         return sdk::provider
                && sdk::level_manager
                && sdk::local_player
@@ -167,6 +177,8 @@ namespace unturned::sdk {
             classes::player_animator = GetClass(xorstr_("SDG.Unturned.PlayerAnimator"));
 
             classes::player_clothing = GetClass(xorstr_("SDG.Unturned.PlayerClothing"));
+
+            classes::human_clothes = GetClass(xorstr_("SDG.Unturned.HumanClothes"));
 
             classes::player_input = GetClass(xorstr_("SDG.Unturned.PlayerInput"));
 
@@ -222,7 +234,6 @@ namespace unturned::sdk {
 
             classes::level_lighting = GetClass(xorstr_("SDG.Unturned.LevelLighting"));
 
-
             if (!classes::level_manager || !classes::zombie_manager || !classes::player || !classes::arena_player
                 || !classes::steam_player || !classes::zombie || !classes::provider || !classes::character_animator
                 || !classes::main_camera || !classes::player_equipment || !classes::player_animator || !
@@ -236,7 +247,7 @@ namespace unturned::sdk {
                 || !classes::melee_asset || !classes::weapon_asset || !classes::item_manager || !classes::item
                 || !classes::useable_gun || !classes::bullet_info || !classes::barrel_asset || !classes::attachment
                 || !classes::animal_manager || !classes::animal || !classes::animal_asset || !
-                classes::level_lighting)
+                classes::level_lighting || !classes::human_clothes)
                 return false;
 
             Log::Message(Log::LogType::SDK, xorstr_("SDG.Unturned.LevelManager 0x%llx"), 1, 1,
@@ -313,9 +324,10 @@ namespace unturned::sdk {
                          classes::animal_asset);
             Log::Message(Log::LogType::SDK, xorstr_("SDG.Unturned.LevelLighting 0x%llx"), 1, 1,
                          classes::level_lighting);
+            Log::Message(Log::LogType::SDK, xorstr_("SDG.Unturned.HumanClothes 0x%llx"), 1, 1,
+                         classes::human_clothes);
         }
-        __catch(std::exception & e)
-        {
+        __catch(std::exception & e) {
             Log::Message(Log::LogType::Error, "Exception Thrown In SDK::INIT %s", 1, 1, e.what());
         }
         return true;

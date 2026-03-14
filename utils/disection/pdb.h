@@ -1,7 +1,7 @@
 #ifndef UNTURNED_PDB_H
 #define UNTURNED_PDB_H
 
-namespace unturned::dissembler::pdb {
+namespace unturned::disassembler::pdb {
     class PDBResolver {
         HANDLE process = INVALID_HANDLE_VALUE;
         std::uint64_t module = NULL;

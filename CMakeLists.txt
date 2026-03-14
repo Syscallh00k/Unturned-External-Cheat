@@ -38,4 +38,4 @@ target_link_libraries(Unturned
         ${CMAKE_SOURCE_DIR}/includes/library/libZydis.a
 )
 
-target_compile_options(Unturned PRIVATE -mavx2 -ldbghelp)
+target_compile_options(Unturned PRIVATE -mavx2 -ldbghelp -g)

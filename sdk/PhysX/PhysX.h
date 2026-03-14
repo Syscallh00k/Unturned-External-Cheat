@@ -630,7 +630,9 @@ namespace unturned::sdk::physx {
                 for (int z: {-1, 1})
                     corners[idx++] = transform.TransformPoint({x * he.x, y * he.y, z * he.z});
 
-        constexpr std::array<std::array<int, 3>, 12> faces{
+        constexpr std::array<std::array < int, 3>
+        ,
+        12 > faces{
             {
                 {0, 1, 2}, {1, 3, 2}, {4, 6, 5}, {5, 6, 7},
                 {0, 2, 4}, {2, 6, 4}, {1, 5, 3}, {3, 5, 7},
@@ -1693,16 +1695,16 @@ namespace unturned::sdk::physx {
             }
         };
 
-        for (const auto &actor : *d_ptr) {
+        for (const auto &actor: *d_ptr) {
             if (actor.type != PxGeometryType::eCAPSULE) continue;
 
             const uVec3 &center = actor.world_transform.position;
             if (local_pos.DistTo(center) > max_dist) continue;
 
             printf("[PhysX Capsule] r=%.4f hh=%.4f pos=(%.1f %.1f %.1f) tag=%d",
-                actor.radius, actor.half_height,
-                center.x, center.y, center.z,
-                (int)actor.tag);
+                   actor.radius, actor.half_height,
+                   center.x, center.y, center.z,
+                   (int) actor.tag);
         }
     }
 } // namespace unturned::sdk::physx

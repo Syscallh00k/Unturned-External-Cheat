@@ -8,7 +8,7 @@ namespace unturned::entry::visuals {
         float box_width = c.bounds.right - c.bounds.left;
         float box_height = c.bounds.bottom - c.bounds.top;
         float center_x = (c.bounds.left + c.bounds.right) * 0.5f;
-        printf("pp\n");
+
         ImColor _color = {255, 0, 0, 255};
         if (c.visible)
             _color = {0, 255, 0, 255};
@@ -81,6 +81,44 @@ namespace unturned::entry::visuals {
                                                features::visuals::players::colors::view_angles[1],
                                                features::visuals::players::colors::view_angles[2], 255.f),
                                        3.5f);
+        }
+
+        if (features::visuals::players::follow_box) {
+            uVec3 fwd_flat = {c.chest_forward.x, 0.f, c.chest_forward.z};
+            float fwd_len = fwd_flat.Length();
+
+            if (fwd_len > 0.001f) {
+                fwd_flat = fwd_flat * (1.f / fwd_len);
+
+                const uVec3 world_up = {0.f, 1.f, 0.f};
+                uVec3 right = world_up.Cross(fwd_flat).Normalized();
+
+                constexpr float half_w = 0.55f;
+                constexpr float half_h = 0.95f;
+
+                uVec3 foot = {c.eye_pos.x, c.eye_pos.y - (half_h * 2.f), c.eye_pos.z};
+                foot = foot - fwd_flat * 0.2f;
+                uVec3 world_corners[4] = {
+                    foot + right * -half_w + world_up * (half_h * 2.f),
+                    foot + right * half_w + world_up * (half_h * 2.f),
+                    foot + right * half_w,
+                    foot + right * -half_w,
+                };
+
+                ImVec2 screen_corners[4];
+                bool all_on = true;
+
+                for (int i = 0; i < 4; i++) {
+                    uVec2 tmp;
+                    if (!WorldToScreen(world_corners[i], tmp))
+                        all_on = false;
+                    screen_corners[i] = ImVec2(tmp.x, tmp.y);
+                }
+
+                if (all_on)
+                    ddraw::DrawOrientedBox(draw, screen_corners,
+                                           _color, 1.f);
+            }
         }
     }
 }

@@ -23,7 +23,6 @@ namespace unturned::entry::update {
 
                 uint32_t item_count = item_list->GetSize();
                 if (item_count == 0) continue;
-
                 for (uint32_t i = 0; i < item_count; i++) {
                     sdk::ItemData *item_data = item_list->GetEntry<sdk::ItemData *>(i);
                     if (!item_data) continue;

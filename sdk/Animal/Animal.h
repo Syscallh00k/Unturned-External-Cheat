@@ -73,6 +73,46 @@ namespace unturned::sdk {
             return drv->Read<bool>((std::uint64_t) this + offset);
         }
 
+        [[nodiscard]] auto GetFirstRenderer() -> SkinnedMeshRenderer * {
+            static std::uint64_t offset = NULL;
+
+            if (!(std::uint64_t) this)
+                return {};
+
+            if (!offset)
+                offset = classes::animal->FindField(xorstr_("renderer_0"))->Offset();
+
+            std::uint64_t managed = drv->Read<std::uint64_t>((std::uint64_t) this + offset);
+            if (!managed)
+                return {};
+
+            std::uint64_t native = drv->Read<std::uint64_t>(managed + 0x10);
+            if (!native)
+                return {};
+
+            return reinterpret_cast<SkinnedMeshRenderer *>(native);
+        }
+
+        [[nodiscard]] auto GetSecondRenderer() -> SkinnedMeshRenderer * {
+            static std::uint64_t offset = NULL;
+
+            if (!(std::uint64_t) this)
+                return {};
+
+            if (!offset)
+                offset = classes::animal->FindField(xorstr_("renderer_1"))->Offset();
+
+            std::uint64_t managed = drv->Read<std::uint64_t>((std::uint64_t) this + offset);
+            if (!managed)
+                return {};
+
+            std::uint64_t native = drv->Read<std::uint64_t>(managed + 0x10);
+            if (!native)
+                return {};
+
+            return reinterpret_cast<SkinnedMeshRenderer *>(native);
+        }
+
         [[nodiscord]] auto GetBounds(float expansion = 1.0f) -> BoxBounds {
             BoxBounds ret = {FLT_MAX, FLT_MIN, FLT_MAX, FLT_MIN};
             sdk::TransformInternal skeleton = this->GetSkeleton();

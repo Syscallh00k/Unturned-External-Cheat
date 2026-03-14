@@ -3,8 +3,6 @@
 
 namespace unturned::entry::update {
     auto UpdateInstances() -> void {
-        static bool display_once = false;
-
         sdk::provider = encryption::mono::GetStaticField<sdk::Provider *>(classes::provider, xorstr_("steam"));
         if (!sdk::provider) return;
 
@@ -40,23 +38,6 @@ namespace unturned::entry::update {
 
         sdk::camera = sdk::main_camera->GetInstance<sdk::Camera *>();
         if (!sdk::camera) return;
-
-        if (!display_once) {
-            Log::Message(Log::Cache, xorstr_("Provider Instance 0x%llx"), 1, 1, (void *) sdk::provider);
-            Log::Message(Log::Cache, xorstr_("Light Manager Instance 0x%llx"), 1, 1,
-                         (void *) sdk::light_manager);
-            Log::Message(Log::Cache, xorstr_("Level Manager Instance 0x%llx"), 1, 1,
-                         (void *) sdk::level_manager);
-            Log::Message(Log::Cache, xorstr_("Zombie Manager Instance 0x%llx"), 1, 1,
-                         (void *) sdk::zombie_manager);
-            Log::Message(Log::Cache, xorstr_("Local Player Instance 0x%llx"), 1, 1,
-                         (void *) sdk::local_player);
-            Log::Message(Log::Cache, xorstr_("Main Camera Instance 0x%llx"), 1, 1, (void *) sdk::main_camera);
-            Log::Message(Log::Cache, xorstr_("Camera Instance 0x%llx"), 1, 1, (void *) sdk::camera);
-            Log::Message(Log::Cache, xorstr_("Item Manager 0x%llx"), 1, 1, (void *) sdk::item_manager);
-            Log::Message(Log::Cache, xorstr_("Animal Manager 0x%llx"), 1, 1, (void *) sdk::animal_manager);
-            display_once = true;
-        }
 
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }

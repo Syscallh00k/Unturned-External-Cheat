@@ -49,17 +49,19 @@ namespace unturned::entry::visuals {
                                       : ImColor(255, 0, 64, 255);
             ddraw::DrawHealthBar(c.bounds.left, c.bounds.top, box_height, c.health, c.max_health, color);
         }
-        uVec2 eye_screen, target_screen;
-        uVec3 look_target = {
-            c.eye_pos.x + c.eye_forward.x * 1.1f,
-            c.eye_pos.y + c.eye_forward.y * 1.1f,
-            c.eye_pos.z + c.eye_forward.z * 1.1f
-        };
 
-        WorldToScreen(c.eye_pos, eye_screen);
-        WorldToScreen(look_target, target_screen);
 
         if (features::visuals::zombies::view_angles) {
+            uVec2 eye_screen, target_screen;
+            uVec3 look_target = {
+                c.eye_pos.x + c.eye_forward.x * 1.1f,
+                c.eye_pos.y + c.eye_forward.y * 1.1f,
+                c.eye_pos.z + c.eye_forward.z * 1.1f
+            };
+
+            WorldToScreen(c.eye_pos, eye_screen);
+            WorldToScreen(look_target, target_screen);
+
             ddraw::OutlineLine(draw,
                                ImVec2(eye_screen.x, eye_screen.y),
                                ImVec2(target_screen.x, target_screen.y),

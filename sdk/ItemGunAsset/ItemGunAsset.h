@@ -314,7 +314,13 @@ namespace unturned::sdk {
             if (!offset)
                 offset = classes::gun_asset->FindField(xorstr_("_projectile"))->Offset();
 
-            return (GameObject *) drv->Read<std::uint64_t>((std::uint64_t) this + offset);
+            std::uintptr_t v01 = drv->Read<std::uint64_t>((std::uint64_t) this + offset);
+            if (!v01)
+                return nullptr;
+
+            std::uint64_t ret = drv->Read<std::uint64_t>(v01 + 0x10);
+
+            return reinterpret_cast<GameObject *>(ret);
         }
     };
 }

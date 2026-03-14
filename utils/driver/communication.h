@@ -261,24 +261,28 @@ namespace unturned {
         }
 
         auto ReadMemory(uintptr_t address, void *buffer, size_t size) -> bool {
-            RequestData request = {};
-            request.process_id = process_ID;
-            request.address = address;
-            request.buffer = (UINT64) buffer;
-            request.size = size;
+            if (debug) {
+                SIZE_T bytesRead = 0;
+                return ReadProcessMemory(target_module, (LPVOID)address, buffer, size, &bytesRead);
+            } else {
+                RequestData request = {};
+                request.process_id = process_ID;
+                request.address = address;
+                request.buffer = (UINT64)buffer;
+                request.size = size;
 
-
-            DWORD bytesReturned = 0;
-            return DeviceIoControl(
-                driver_rdy,
-                Legend_Read,
-                &request,
-                sizeof(request),
-                &request,
-                sizeof(request),
-                &bytesReturned,
-                nullptr
-            );
+                DWORD bytesReturned = 0;
+                return DeviceIoControl(
+                    driver_rdy,
+                    Legend_Read,
+                    &request,
+                    sizeof(request),
+                    &request,
+                    sizeof(request),
+                    &bytesReturned,
+                    nullptr
+                );
+            }
         }
 
         template<typename T>
@@ -488,6 +492,18 @@ namespace unturned {
                 ReadMemory(address, buffer.get(), size);
 
             return std::string(buffer.get());
+        }
+
+        [[nodiscard]] auto ReadCharString(uint64_t ptr, size_t maxLen = 128) -> std::string {
+            if (!ptr) return "";
+            char buf[129] = {};
+            ReadMemory(ptr, buf, maxLen);
+            buf[maxLen] = 0;
+            for (int i = 0; i < (int)maxLen; i++) {
+                if (buf[i] == 0) break;
+                if (!isprint((unsigned char)buf[i])) return "";
+            }
+            return std::string(buf);
         }
 
         [[nodiscard]] std::string ReadWstr(uintptr_t address) {

@@ -246,6 +246,33 @@ namespace unturned {
                 }
             }
 
+            auto FindTypeID(const std::string& type_name) -> int {
+                std::uint64_t type_manager_inst = drv->Read<std::uint64_t>(global::unity_player + offsets::unity::type_manager);
+                if (!type_manager_inst) return -1;
+
+                structs::TypeManagerHashMap hm;
+                drv->ReadMemory(type_manager_inst + 0x18, &hm, sizeof(hm));
+                if (!hm.HashTablePtr || hm.Count == 0 || hm.Count > 2000) return -1;
+
+                std::uint32_t cap = hm.HashMask + 1;
+                for (std::uint32_t i = 0; i < cap; i++) {
+                    structs::RuntimeTypeInfo entry;
+                    drv->ReadMemory(hm.HashTablePtr + i * sizeof(structs::RuntimeTypeInfo), &entry, sizeof(entry));
+                    if (!entry.Hash || entry.Hash == 0xFFFFFFFF) continue;
+                    if (!entry.TypeNamePtr || !entry.RTTIPtr) continue;
+
+                    std::string name = drv->ReadCharString(entry.TypeNamePtr);
+                    if (name != type_name) continue;
+
+                    structs::RTTIData rtti;
+                    drv->ReadMemory(entry.RTTIPtr, &rtti, sizeof(rtti));
+                    if (rtti.TypeID > 2000) continue;
+
+                    return (int)rtti.TypeID;
+                }
+                return -1;
+            }
+
             template<typename T>
             T GetStaticField(mono_class_t *klass, const char *field_name) {
                 if (!klass)
@@ -372,6 +399,8 @@ namespace unturned {
         encryption::mono_class_t *animal_asset;
         encryption::mono_class_t *steam_id;
         encryption::mono_class_t *level_lighting;
+        encryption::mono_class_t *human_clothes;
+        encryption::mono_class_t *highlighter_core;
     }
 }
 

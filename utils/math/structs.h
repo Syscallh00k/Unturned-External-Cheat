@@ -10,6 +10,86 @@ namespace unturned {
             int id, amount, durability;
         };
 
+        struct SharedMaterialData {
+            std::uint8_t  pad_0x00[0x0C];
+            std::uint32_t refCount;
+            std::uint64_t propertiesPtr;
+            std::uint8_t  pad_0x18[0x48];
+            std::uint64_t shaderPropertySheet;
+            std::uint8_t  pad_0x68[0x108];
+            std::uint8_t  flags;
+            std::uint8_t  pad_0x179[0x187];
+            std::uint64_t gfxBuffer;
+            std::uint8_t  pad_0x308[0x02];
+            std::uint8_t  gpuDirty;
+        };
+
+        struct MaterialInfo {
+            std::uint32_t id;
+            std::uint64_t pointer;
+            std::string   name;
+        };
+
+        struct MatEntry {
+            uint32_t id;
+            uint64_t smr;
+            int slot;
+        };
+
+        struct MaterialEntry {
+            uint32_t ObjectFlags;
+            uint32_t Padding;
+            uint64_t MaterialObjectPtr;
+        };
+
+        struct RuntimeTypeInfo {
+            uint32_t Hash;
+            uint32_t Padding;
+            uint64_t TypeNamePtr;
+            uint64_t RTTIPtr;
+        };
+
+        struct TypeManagerHashMap {
+            uint64_t HashTablePtr;
+            uint32_t HashMask;
+            uint32_t Count;
+        };
+
+        struct RTTIData {
+            char     Pad0[0x30];
+            uint32_t TypeID;
+            char     Pad1[0x4];
+            uint32_t BaseClassID;
+        };
+
+        struct TypeObjectSet {
+            uint64_t RootListPtr;
+            uint32_t Capacity;
+            uint32_t ObjectCount;
+        };
+
+        struct UnityMaterial {
+            char     Pad0[0x8];
+            uint32_t MaterialID;
+            char     Pad1[0x24];
+            uint64_t NamePtr;
+        };
+
+        enum ChamOptions : int{
+            RAINBOW,
+            BLUR,
+            GREENGLOW,
+            WHITE,
+            SOULCRYSTALRED,
+            GHOST,
+            BIGBOOM,
+            GREENGLASS,
+            SKELETON,
+            ORANGEHOLO,
+            MATRIX,
+            PINK
+        };
+
         enum EPlayerSkillset : int {
             // Token: 0x04001E76 RID: 7798
             NONE,

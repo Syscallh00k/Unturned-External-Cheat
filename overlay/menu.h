@@ -64,6 +64,20 @@ namespace unturned::overlay::menu {
         }
     }
 
+    auto Combo(const char *label, const char **items, int *selected, int count, float width) -> void {
+        ImGui::SetNextItemWidth(width);
+        if (ImGui::BeginCombo(label, *selected >= 0 && *selected < count ? items[*selected] : "None")) {
+            for (int i = 0; i < count; i++) {
+                bool is_selected = (*selected == i);
+                if (ImGui::Selectable(items[i], is_selected))
+                    *selected = i;
+                if (is_selected)
+                    ImGui::SetItemDefaultFocus();
+            }
+            ImGui::EndCombo();
+        }
+    }
+
     auto DrawMenu() -> void {
         ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 8.f);
         ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, 3.f);
@@ -147,7 +161,28 @@ namespace unturned::overlay::menu {
             ImGui::Checkbox(xorstr_("Process Players"), &features::visuals::players::draw_players);
             ImGui::Checkbox(xorstr_("Box"), &features::visuals::players::box);
             ImGui::Checkbox(xorstr_("Corner Box"), &features::visuals::players::corner_box);
+            ImGui::Checkbox(xorstr_("Follow Box"), &features::visuals::players::follow_box);
             ImGui::Checkbox(xorstr_("Filled Box"), &features::visuals::players::filled_box);
+            ImGui::Checkbox(xorstr_("Chams"), &features::visuals::players::chams);
+            if (features::visuals::players::chams) {
+                int type_count = sizeof(features::visuals::players::material_names) /
+                                 sizeof(features::visuals::players::material_names[0]);
+
+                static int old_selection = -1;
+
+                Combo(xorstr_("##types"), features::visuals::players::material_names,
+                      &features::visuals::players::material_selection, type_count, col2 - 18.f);
+
+                int current_selection = features::visuals::players::material_selection;
+
+                if (old_selection != current_selection) {
+                    std::uint64_t new_id = sdk::cache::mmat.Update(current_selection);
+                    if (new_id) {
+                        features::visuals::players::material_id = new_id;
+                        old_selection = current_selection;
+                    }
+                }
+            }
             ImGui::Spacing();
             ImGui::ColorEdit4(xorstr_("Box Color"), features::visuals::players::colors::box,
                               ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
@@ -162,13 +197,13 @@ namespace unturned::overlay::menu {
             Header(xorstr_("INFO"), col1);
             ImGui::Checkbox(xorstr_("Distance"), &features::visuals::players::distance);
             ImGui::ColorEdit4(xorstr_("Dist Color"), features::visuals::players::colors::distance,
-                                  ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
+                              ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
             ImGui::Checkbox(xorstr_("Username"), &features::visuals::players::username);
             ImGui::ColorEdit4(xorstr_("Name Color"), features::visuals::players::colors::username,
-                                  ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
+                              ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
             ImGui::Checkbox(xorstr_("Held Item"), &features::visuals::players::held_item);
             ImGui::ColorEdit4(xorstr_("Item Color"), features::visuals::players::colors::held_item,
-                                  ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
+                              ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
             ImGui::Checkbox(xorstr_("Health Bar"), &features::visuals::players::health_bar);
 
             ImGui::NextColumn();
@@ -196,6 +231,15 @@ namespace unturned::overlay::menu {
             ImGui::Checkbox(xorstr_("3D Box"), &features::visuals::zombies::box_3d);
             ImGui::Checkbox(xorstr_("Follow Box"), &features::visuals::zombies::follow_box);
             ImGui::Checkbox(xorstr_("Filled Box"), &features::visuals::zombies::filled_box);
+            ImGui::Checkbox(xorstr_("Chams"), &features::visuals::zombies::chams);
+            if (features::visuals::zombies::chams) {
+                int type_count = sizeof(features::visuals::zombies::material_names) /
+                                 sizeof(features::visuals::zombies::material_names[0]);
+
+
+                Combo(xorstr_("##types"), features::visuals::zombies::material_names,
+                      &features::visuals::zombies::material_selection, type_count, col2 - 18.f);
+            }
             ImGui::Spacing();
             ImGui::ColorEdit4(xorstr_("Box Color"), features::visuals::zombies::colors::box,
                               ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
@@ -237,10 +281,16 @@ namespace unturned::overlay::menu {
             ImGui::Checkbox(xorstr_("Box"), &features::visuals::animals::box);
             ImGui::Checkbox(xorstr_("Corner Box"), &features::visuals::animals::corner_box);
             ImGui::Checkbox(xorstr_("Filled Box"), &features::visuals::animals::filled_box);
-            if (features::visuals::animals::box || features::visuals::animals::corner_box) {
-                ImGui::Spacing();
-                ImGui::ColorEdit4(xorstr_("Box Color"), features::visuals::animals::colors::box,
-                                  ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
+            ImGui::ColorEdit4(xorstr_("Box Color"), features::visuals::animals::colors::box,
+                              ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar);
+            ImGui::Checkbox(xorstr_("Chams"), &features::visuals::animals::chams);
+            if (features::visuals::animals::chams) {
+                int type_count = sizeof(features::visuals::animals::material_names) /
+                                 sizeof(features::visuals::animals::material_names[0]);
+
+
+                Combo(xorstr_("##types"), features::visuals::animals::material_names,
+                      &features::visuals::animals::material_selection, type_count, col2 - 18.f);
             }
 
             ImGui::NextColumn();
@@ -385,6 +435,32 @@ namespace unturned::overlay::menu {
             ImGui::Checkbox(xorstr_("Bypass Integrity Checks"), &features::misc::bypass_integrity);
             ImGui::Checkbox(xorstr_("Infinite Stamina (OFFLINE ONLY)"), &features::misc::infinite_stamina);
             ImGui::Checkbox(xorstr_("Free Cam"), &features::misc::free_cam);
+            ImGui::Checkbox(xorstr_("Hand Chams"), &features::visuals::players::local_player::hand_chams);
+            if (features::visuals::players::local_player::hand_chams) {
+                int type_count = sizeof(features::visuals::players::local_player::hmaterial_names) /
+                                 sizeof(features::visuals::players::local_player::hmaterial_names[0]);
+
+                Combo(xorstr_("##HANDS"), features::visuals::players::local_player::hmaterial_names,
+                      &features::visuals::players::local_player::hand_material_selection, type_count, col2 - 18.f);
+            }
+
+            ImGui::Checkbox(xorstr_("Weapon Chams"), &features::visuals::players::local_player::weapon_chams);
+            if (features::visuals::players::local_player::weapon_chams) {
+                int type_count = sizeof(features::visuals::players::local_player::wmaterial_names) /
+                                 sizeof(features::visuals::players::local_player::wmaterial_names[0]);
+
+                Combo(xorstr_("##WEAPON"), features::visuals::players::local_player::wmaterial_names,
+                      &features::visuals::players::local_player::weapon_material_selection, type_count, col2 - 18.f);
+            }
+
+            ImGui::Checkbox(xorstr_("Local Player Chams"), &features::visuals::players::local_player::chams);
+            if (features::visuals::players::local_player::chams) {
+                int type_count = sizeof(features::visuals::players::local_player::bmaterial_names) /
+                                 sizeof(features::visuals::players::local_player::bmaterial_names[0]);
+
+                Combo(xorstr_("##BODY"), features::visuals::players::local_player::bmaterial_names,
+                      &features::visuals::players::local_player::material_selection, type_count, col2 - 18.f);
+            }
 
             ImGui::NextColumn();
 

@@ -71,7 +71,7 @@ auto main(int argc, char *argv[]) -> int {
     Log::Message(Log::Information, xorstr_("Screen Size %dX%d"), 1, 1, (int) global::screen_size.x,
                  (int) global::screen_size.y);
 
-    std::ifstream item_file(xorstr_(R"(E:\The Good Stuff\Current Projects\Unturned\Item Data - py\items.txt)"));
+    std::ifstream item_file(xorstr_(R"(L:\Current Projects\Unturned\Item Data - py\items.txt)"));
     if (item_file.is_open()) {
         global::item_data = std::string(
             std::istreambuf_iterator<char>(item_file),
@@ -128,7 +128,6 @@ auto main(int argc, char *argv[]) -> int {
             }
             Log::Message(Log::LogType::Success, xorstr_("Target Process Module UnityPlayer.dll 0x%llx"), 1, 1,
                          global::unity_player);
-
         } else {
             Log::Message(Log::LogType::Information, xorstr_("[*] Debug Mode Loaded [*]"));
 
@@ -176,13 +175,17 @@ auto main(int argc, char *argv[]) -> int {
                          global::unity_player);
         }
     }__catch(std::exception& e) {
-        Log::Message(Log::Error, xorstr_("[MAIN] Memory Initialization Exception Throw %s"),1,1, e.what());
-        Sleep(3000);
+        Log::Message(Log::Error, xorstr_("[MAIN] Memory Initialization Exception Throw %s"), 1, 1, e.what());
+        uSleep(3000);
         return -1;
     }
     uSleep(1500);
 
-    dumper::DumpProcess();
+    if (!dumper::DumpProcess()) {
+        Log::Message(Log::Error, xorstr_("Failed To Dump Offset :("));
+        uSleep(3000);
+        return -1;
+    }
 
     uSleep(2000);
 
@@ -191,6 +194,8 @@ auto main(int argc, char *argv[]) -> int {
         uSleep(2000);
         return -1;
     }
+
+    sdk::cache::mmat.Init();
 
     uSleep(1000);
 

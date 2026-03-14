@@ -57,9 +57,12 @@ namespace unturned::entry {
 
         if (features::visuals::items::draw_items) {
             for (auto &item : fl_cache) {
+
                 uVec3 position = item.data->GetPosition();
+
                 uVec2 screen;
                 if (!WorldToScreen(position, screen)) continue;
+
                 item.screen = screen;
                 visuals::DrawItems(draw, item);
             }
@@ -85,13 +88,17 @@ namespace unturned::entry {
         }
 
         if (features::visuals::players::draw_players) {
-            for (auto &player : fp_cache) {
-                auto bounds = player.pointer->GetAnimator()->GetBounds();
+            for (auto &d_player : fp_cache) {
+                sdk::Player* player = d_player.pointer->GetPlayer();
+                if (!player) continue;
 
+                auto bounds = player->GetAnimator()->GetBounds();
                 if (!bounds.on_screen || bounds.IsEmpty())
                     continue;
 
-                visuals::DrawPlayers(draw, player);
+                 d_player.bounds = bounds;
+
+                visuals::DrawPlayers(draw, d_player);
             }
 
         }

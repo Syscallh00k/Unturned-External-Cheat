@@ -52,6 +52,14 @@ namespace unturned::entry::update {
                         c.eye_forward = zombie->GetEyes().Forward();
                         sdk::physx::IsVisible(local_pos, c.skull_pos) ? c.visible = true : c.visible = false;
 
+                        if (features::visuals::zombies::chams) {
+                            auto skin_one = zombie->GetSkinnedMeshRendererOne();
+                            auto skin_two = zombie->GetSkinnedMeshRendererTwo();
+                            if (skin_one || skin_two) {
+                                skin_one->SetMaterial(features::visuals::zombies::material_id);
+                                skin_two->SetMaterial(features::visuals::zombies::material_id);
+                            }
+                        }
 
                         c.valid = true;
                         tz_cache.push_back(c);

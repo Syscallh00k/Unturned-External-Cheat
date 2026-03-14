@@ -15,9 +15,41 @@ namespace unturned::features {
             bool held_item = true;
             bool health_bar = true;
             bool view_angles = true;
+            bool chams = false;
             float max_distance = 500.0f;
-
             float expansion = 3.0f;
+
+            const char* material_names[] = {
+                "Rainbow", "Blur (Through Walls)", "Red Glow", "White (Through Walls)","Soul Crystal Red", "Ghost", "Big Boom", "Green Glass",
+                 "Skeleton", "Orange Holo", "Toxic Waste", "NULL"
+            };
+            int material_selection = 0;
+            std::uint64_t material_id = 0;
+
+            namespace local_player {
+                const char* hmaterial_names[] = {
+                    "Rainbow", "Blur (Through Walls)", "Red Glow", "White (Through Walls)","Soul Crystal Red", "Ghost", "Big Boom", "Green Glass",
+                    "Skeleton", "Orange Holo", "Toxic Waste", "NULL"
+                };
+                const char* bmaterial_names[] = {
+                    "Rainbow", "Blur (Through Walls)", "Red Glow", "White (Through Walls)","Soul Crystal Red", "Ghost", "Big Boom", "Green Glass",
+                    "Skeleton", "Orange Holo", "Toxic Waste", "NULL"
+                };
+                const char* wmaterial_names[] = {
+                    "Rainbow", "Blur (Through Walls)", "Red Glow", "White (Through Walls)","Soul Crystal Red", "Ghost", "Big Boom", "Green Glass",
+                    "Skeleton", "Orange Holo", "Toxic Waste", "NULL"
+                };
+
+                int material_selection = 0;
+                int hand_material_selection = 0;
+                int weapon_material_selection = 0;
+                std::uint64_t material_id = 0;
+                std::uint64_t hand_material_id = 0;
+                std::uint64_t weapon_material_id = 0;
+                bool chams = false;
+                bool weapon_chams = true;
+                bool hand_chams = false;
+            }
 
             namespace colors {
                 float box[4] = {255, 255, 255, 255};
@@ -38,9 +70,16 @@ namespace unturned::features {
             bool distance = true;
             bool health_bar = true;
             bool view_angles = true;
+            bool chams = true;
             float max_distance = 125.0f;
-
             float expansion = 3.0f;
+
+            const char* material_names[] = {
+                "Rainbow", "Blur (Through Walls)", "Red Glow", "White (Through Walls)","Soul Crystal Red", "Ghost", "Big Boom", "Green Glass",
+                "Skeleton", "Orange Holo", "Toxic Waste", "NULL"
+            };
+            int material_selection = 0;
+            std::uint64_t material_id = 0;
 
             namespace colors {
                 float box[4] = {255, 255, 255, 255};
@@ -106,6 +145,13 @@ namespace unturned::features {
 
             float expansion = 3.0f;
 
+            const char* material_names[] = {
+                "Rainbow", "Blur (Through Walls)", "Green Glow", "White (Through Walls)", "NULL"
+            };
+            int material_selection = 0;
+            std::uint64_t material_id = 0;
+            bool chams = true;
+
             namespace colors {
                 float box[4] = {255, 255, 255, 255};
                 float distance[4] = {255, 255, 255, 255};
@@ -149,7 +195,7 @@ namespace unturned::features {
         bool time_changer = false;
         int time = 10;
         bool remove_rain = false;
-        bool do_misc = false;
+        bool do_misc = true;
         bool remove_snow = false;
         bool super_melee = false;
         bool no_gun_restraints = false;

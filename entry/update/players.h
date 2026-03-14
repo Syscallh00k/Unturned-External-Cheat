@@ -48,18 +48,24 @@ namespace unturned::entry::update {
                     sdk::cache::PlayerCache c;
                     c.base_pos = mov->GetLastUpdatePos();
                     c.distance = local_pos.DistTo(c.base_pos);
+                    c.pointer = s_player;
+
                     if (c.distance >= features::visuals::players::max_distance) continue;
 
                     sdk::TransformInternal skeleton = anim->GetThirdSkeleton();
                     if (!skeleton.IsValid()) continue;
 
-                    c.head_pos = skeleton.GetBoneByIndex((int) structs::PlayerBone::Skull).Position();
+                    sdk::TransformInternal head_transform = skeleton.GetBoneByIndex((int) structs::PlayerBone::Skull);
 
-                    sdk::PlayerLook *look = player->GetLook();
-                    if (look) {
-                        c.eye_forward = look->GetAim().Forward();
-                        c.eye_pos = c.head_pos;
-                    }
+                    c.head_pos = head_transform.Position();
+
+                    c.eye_forward = head_transform.Forward();
+                    c.eye_pos = c.head_pos;
+
+                    sdk::TransformInternal chest = skeleton.GetBoneByIndex((int) structs::ZombieBone::Chest);
+
+                    c.chest_pos = chest.Position();
+                    c.chest_forward = chest.Forward();
 
                     c.health = life->GetHealth();
 
@@ -73,6 +79,15 @@ namespace unturned::entry::update {
                         if (eq) {
                             sdk::ItemAsset *ia = eq->GetItemAsset();
                             if (ia) c.held_item_name = ia->GetItemName();
+                        }
+                    }
+
+                    if (features::visuals::players::chams) {
+                        auto skin_one = anim->GetThirdRendererFirst();
+                        auto skin_two = anim->GetThirdRendererSecond();
+                        if (skin_one || skin_two) {
+                            skin_one->SetMaterial(features::visuals::players::material_id);
+                            skin_two->SetMaterial(features::visuals::players::material_id);
                         }
                     }
 

@@ -52,7 +52,63 @@ namespace unturned::sdk {
             return TransformInternal(drv->Read<std::uint64_t>(raw_trans + 0x10));
         }
 
-        [[nodiscard]] auto GetSkinnedMeshRenderer() -> SkinnedMeshRenderer * {
+        [[nodiscard]] auto GetViewModelCameraTransform() -> TransformInternal {
+            static std::uint64_t offset = NULL;
+
+            if (!(std::uint64_t) this)
+                return 0;
+
+            if (!offset)
+                offset = classes::player_animator->FindField(xorstr_("viewmodelCameraTransform"))->Offset();
+
+            std::uint64_t raw_trans = drv->Read<std::uint64_t>((std::uint64_t) this + offset);
+            if (!raw_trans)
+                return 0;
+
+            return TransformInternal(drv->Read<std::uint64_t>(raw_trans + 0x10));
+        }
+
+        [[nodiscard]] auto GetThirdRendererFirst() -> SkinnedMeshRenderer * {
+            static std::uint64_t offset = NULL;
+
+            if (!(std::uint64_t) this)
+                return {};
+
+            if (!offset)
+                offset = classes::player_animator->FindField(xorstr_("thirdRenderer_0"))->Offset();
+
+            std::uint64_t managed = drv->Read<std::uint64_t>((std::uint64_t) this + offset);
+            if (!managed)
+                return {};
+
+            std::uint64_t native = drv->Read<std::uint64_t>(managed + 0x10);
+            if (!native)
+                return {};
+
+            return reinterpret_cast<SkinnedMeshRenderer *>(native);
+        }
+
+        [[nodiscard]] auto GetThirdRendererSecond() -> SkinnedMeshRenderer * {
+            static std::uint64_t offset = NULL;
+
+            if (!(std::uint64_t) this)
+                return {};
+
+            if (!offset)
+                offset = classes::player_animator->FindField(xorstr_("thirdRenderer_1"))->Offset();
+
+            std::uint64_t managed = drv->Read<std::uint64_t>((std::uint64_t) this + offset);
+            if (!managed)
+                return {};
+
+            std::uint64_t native = drv->Read<std::uint64_t>(managed + 0x10);
+            if (!native)
+                return {};
+
+            return reinterpret_cast<SkinnedMeshRenderer *>(native);
+        }
+
+        [[nodiscard]] auto GetFirstRenderer() -> SkinnedMeshRenderer * {
             static std::uint64_t offset = NULL;
 
             if (!(std::uint64_t) this)
@@ -61,11 +117,15 @@ namespace unturned::sdk {
             if (!offset)
                 offset = classes::player_animator->FindField(xorstr_("firstRenderer_0"))->Offset();
 
-            SkinnedMeshRenderer *ret = drv->Read<SkinnedMeshRenderer *>((std::uint64_t) this + offset);
-            if (!ret)
+            std::uint64_t managed = drv->Read<std::uint64_t>((std::uint64_t) this + offset);
+            if (!managed)
                 return {};
 
-            return ret;
+            std::uint64_t native = drv->Read<std::uint64_t>(managed + 0x10);
+            if (!native)
+                return {};
+
+            return reinterpret_cast<SkinnedMeshRenderer *>(native);
         }
 
         auto GetDesiredViewmodelCameraLocalPosition() -> uVec3 {
@@ -129,41 +189,37 @@ namespace unturned::sdk {
             drv->Write<int>((std::uint64_t) this + offset, gesture);
         }
 
-        [[nodiscard]] auto GetBounds(float expansion = 1.0f) -> BoxBounds {
+        [[nodiscard]] auto GetBounds(float expansion = 2.0f) -> BoxBounds {
             BoxBounds ret = {FLT_MAX, -FLT_MAX, FLT_MAX, -FLT_MAX};
 
             sdk::TransformInternal skeleton = this->GetThirdSkeleton();
             if (!skeleton.IsValid()) return BoxBounds::null();
 
-            uVec3 root_pos = skeleton.GetBoneByIndex(0).Position();
-            if (root_pos.IsZero()) return BoxBounds::null();
-
-            for (auto j : structs::BoundBones::player_bones) {
+            for (auto j: structs::BoundBones::player_bones) {
                 TransformInternal transform = skeleton.GetBoneByIndex(j);
                 if (!transform.IsValid()) continue;
 
                 uVec3 position = transform.Position();
                 if (position.IsZero()) continue;
-                if (position.DistTo(root_pos) > 8.f) continue;
 
                 uVec2 screen;
                 if (!WorldToScreen(position, screen)) continue;
 
-                if (screen.x < ret.left)   ret.left   = screen.x;
-                if (screen.x > ret.right)  ret.right  = screen.x;
-                if (screen.y < ret.top)    ret.top    = screen.y;
+                if (screen.x < ret.left) ret.left = screen.x;
+                if (screen.x > ret.right) ret.right = screen.x;
+                if (screen.y < ret.top) ret.top = screen.y;
                 if (screen.y > ret.bottom) ret.bottom = screen.y;
                 ret.on_screen = true;
             }
 
-            if (!ret.on_screen)    return BoxBounds::null();
-            if (ret.left == FLT_MAX  || ret.right == -FLT_MAX ||
-                ret.top  == FLT_MAX  || ret.bottom == -FLT_MAX)
+            if (!ret.on_screen) return BoxBounds::null();
+            if (ret.left == FLT_MAX || ret.right == -FLT_MAX ||
+                ret.top == FLT_MAX || ret.bottom == -FLT_MAX)
                 return BoxBounds::null();
 
-            ret.left   -= expansion;
-            ret.right  += expansion;
-            ret.top    -= expansion;
+            ret.left -= expansion;
+            ret.right += expansion;
+            ret.top -= expansion;
             ret.bottom += expansion;
 
             return ret;

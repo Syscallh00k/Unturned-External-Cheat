@@ -84,6 +84,22 @@ namespace unturned::sdk {
             return ret;
         }
 
+        [[nodiscard]] auto GetClothing() -> PlayerClothing * {
+            static std::uint64_t offset = NULL;
+
+            if (!(std::uint64_t) this)
+                return {};
+
+            if (!offset)
+                offset = classes::player->FindField(xorstr_("_clothing"))->Offset();
+
+            PlayerClothing *ret = drv->Read<PlayerClothing *>((std::uint64_t) this + offset);
+            if (!ret)
+                return {};
+
+            return ret;
+        }
+
         [[nodiscard]] auto GetInteract() -> PlayerInteract * {
             static std::uint64_t offset = NULL;
 
