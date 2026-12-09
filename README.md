@@ -28,10 +28,10 @@ Class names are pulled from `Assembly-CSharp` at runtime too, around 40 of them.
 ## Preview
 
 ![Preview](image.png)
-[![Hand & Weapon Chams](https://www.youtube.com/watch?v=QET96TBrvVE)
-[![External Chams](https://www.youtube.com/watch?v=ynIRoeu5dUM)
-[![External Ray-Casting](https://www.youtube.com/watch?v=lOGjlpwDf6Y)
-[![External PSilent](https://www.youtube.com/watch?v=DU3cgd5--DI)
+[![Preview Video](https://www.youtube.com/watch?v=QET96TBrvVE)
+[![Preview Video](https://www.youtube.com/watch?v=ynIRoeu5dUM)
+[![Preview Video](https://www.youtube.com/watch?v=lOGjlpwDf6Y)
+[![Preview Video](https://www.youtube.com/watch?v=DU3cgd5--DI)
 
 ---
 
