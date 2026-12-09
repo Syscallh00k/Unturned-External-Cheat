@@ -36,16 +36,16 @@ Class names are pulled from `Assembly-CSharp` at runtime too, around 40 of them.
 # More Raycasting
 ![Menu](img/raycast.webp)
 
-# Weapon & Hand Chams
+# Weapon & Hand Chams | Video
 [![Preview Video](https://img.youtube.com/vi/QET96TBrvVE/maxresdefault.jpg)](https://www.youtube.com/watch?v=QET96TBrvVE)
 
-# Player & Zombie Chams
+# Player & Zombie Chams | Video
 [![Preview Video](https://img.youtube.com/vi/ynIRoeu5dUM/maxresdefault.jpg)](https://www.youtube.com/watch?v=ynIRoeu5dUM)
 
-# External Perfect Raycasting - Engine PhysX Recreation
+# External Perfect Raycasting - Engine PhysX Recreation | Video
 [![Preview Video](https://img.youtube.com/vi/lOGjlpwDf6Y/maxresdefault.jpg)](https://www.youtube.com/watch?v=lOGjlpwDf6Y)
 
-# External PSilent
+# External PSilent | Video
 [![Preview Video](https://img.youtube.com/vi/DU3cgd5--DI/maxresdefault.jpg)](https://www.youtube.com/watch?v=DU3cgd5--DI)
 
 ---
