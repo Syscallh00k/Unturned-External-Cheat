@@ -1,104 +1,173 @@
-# LEGEND v1.0
+# Unturned External — Game Cheat
+
+> **Disclaimer**
+> This project is intended *strictly for educational purposes only*.
+> It demonstrates concepts in **reverse engineering** and **game memory manipulation**.
+> **Do not** use this in multiplayer or live environments.
+
+---
+
+## Auto-Resolving Offsets
+
+The cheat finds its own offsets at startup. Instead of hardcoding addresses that break on every patch, it disassembles `UnityPlayer.dll` in memory and resolves the globals it needs with Zydis, then resolves the game classes through Mono.
+
+Symbols resolved this way:
+
+- `physx::NpPhysics::mInstance`
+- `gRendererUpdateManager`
+- `SkinnedMeshRendererManager::s_Instance`
+- `TypeManager::ms_Instance`
+- `Object::ms_TypeToObjectSet`
+- `Object::ms_IDToPointer`
+- `GameObjectManager::s_Instance`
+
+Class names are pulled from `Assembly-CSharp` at runtime too, around 40 of them. If the game updates and moves a symbol, only the PDB path needs refreshing, not the source.
+
+---
+
+## Preview
+
+![Preview](image.png)
+
+---
 
 ## Features
 
 ### Visuals - Players
 
-- **Process Players**
-- **Full Box** - Color Slider
-- **Corner Box**
-- **Follow Box**
-- **Filled Box**
-- **Chams** - Dropdown: Rainbow, Blur (Through Walls), Red Glow, White (Through Walls), Soul Crystal Red, Ghost, Big Boom, Green Glass, Skeleton, Orange Holo, Toxic Waste, NULL
-- **View Angles** - Color Slider
-- **Bounds Expansion** - Slider (0.0 to 3.0)
-- **Distance** - Color Slider
-- **Username** - Color Slider
-- **Held Item** - Color Slider
-- **Health Bar**
-- **Max Distance** - Slider (50m to 1000m)
+* **Full Box** — Color Slider
+* **Corner Box**
+* **Follow Box**
+* **Filled Box**
+* **Chams** — Rainbow, Blur (Through Walls), Red Glow, White (Through Walls), Soul Crystal Red, Ghost, Big Boom, Green Glass, Skeleton, Orange Holo, Toxic Waste
+* **View Angles** — Color Slider
+* **Bounds Expansion** — Slider
+* **Distance** — Color Slider
+* **Username** — Color Slider
+* **Held Item** — Color Slider
+* **Health Bar**
+* **Max Distance** — Slider
 
 ### Visuals - Zombies
 
-- **Process Zombies**
-- **Full Box** - Color Slider
-- **Corner Box**
-- **3D Box**
-- **Follow Box**
-- **Filled Box**
-- **Chams** - Dropdown: Rainbow, Blur (Through Walls), Red Glow, White (Through Walls), Soul Crystal Red, Ghost, Big Boom, Green Glass, Skeleton, Orange Holo, Toxic Waste, NULL
-- **View Angles** - Color Slider
-- **Bounds Expansion** - Slider (0.0 to 3.0)
-- **Distance** - Color Slider
-- **Health Bar**
-- **Max Distance** - Slider (50m to 1000m)
+* **Full Box** — Color Slider
+* **Corner Box**
+* **3D Box**
+* **Follow Box**
+* **Filled Box**
+* **Chams** — Material dropdown
+* **View Angles** — Color Slider
+* **Bounds Expansion** — Slider
+* **Distance** — Color Slider
+* **Health Bar**
+* **Max Distance** — Slider
 
 ### Visuals - Animals
 
-- **Process Animals**
-- **Full Box** - Color Slider
-- **Corner Box**
-- **Filled Box**
-- **Chams** - Dropdown: Rainbow, Blur (Through Walls), Green Glow, White (Through Walls), NULL
-- **Distance** - Color Slider
-- **Name** - Color Slider
-- **Health Bar**
-- **Max Distance** - Slider (50m to 1000m)
-- **Bounds Expansion** - Slider (0.0 to 3.0)
+* **Full Box** — Color Slider
+* **Corner Box**
+* **Filled Box**
+* **Chams** — Material dropdown
+* **Distance** — Color Slider
+* **Name** — Color Slider
+* **Health Bar**
+* **Max Distance** — Slider
+* **Bounds Expansion** — Slider
 
 ### Visuals - Items
 
-- **Process Items**
-- **Name**
-- **Distance**
-- **Durability**
-- **Amount**
-- **Rarity**
-- **Type**
-- **Top Line** - Color Slider
-- **Bottom Line** - Color Slider
-- **Max Distance** - Slider (50m to 500m)
-- **Type Filter** - Multi Dropdown: 50 item types, shows None / All / N selected
+* **Name**
+* **Distance**
+* **Durability**
+* **Amount**
+* **Rarity**
+* **Type**
+* **Top Line** — Color Slider
+* **Bottom Line** — Color Slider
+* **Max Distance** — Slider
+* **Type Filter** — Multi dropdown, 50 item types
 
-### Combat - Aimbot
+### Combat
 
-- **Memory Aimbot**
-- **PSilent TP**
-- **Bullet TP**
-- **Target Zombies**
-- **Target Line** - Color Slider
-- **Target Text** - Color Slider
-- **FOV Circle** - Color Slider
-- **FOV Size** - Slider (10px to 500px)
-- **Max Distance** - Slider (50m to 1000m)
+* **Memory Aimbot**
+* **PSilent TP**
+* **Bullet TP**
+* **Target Zombies**
+* **Target Line** — Color Slider
+* **Target Text** — Color Slider
+* **FOV Circle** — Color Slider
+* **FOV Size** — Slider
+* **Max Distance** — Slider
 
-### Miscellaneous - Weapon
+### Miscellaneous
 
-- **Do Misc**
-- **No Recoil**
-- **No Spread**
-- **No Scope Sway**
-- **Instant Hit**
-- **Instant Aim**
-- **High Accuracy**
-- **Fast Shot**
-- **No Fire Delay**
-- **No Weapon Jam**
-- **No Gun Restraints**
-- **Super Melee**
+* **No Recoil**
+* **No Spread**
+* **No Scope Sway**
+* **Instant Hit**
+* **Instant Aim**
+* **High Accuracy**
+* **Fast Shot**
+* **No Fire Delay**
+* **No Weapon Jam**
+* **No Gun Restraints**
+* **Super Melee**
+* **Infinite Stamina** — offline only
+* **Free Cam**
+* **Hand Chams** — Material dropdown
+* **Weapon Chams** — Material dropdown
+* **Local Player Chams** — Material dropdown
+* **Fov Changer** — Slider
+* **Time Changer** — Slider
+* **Remove Rain**
+* **Remove Snow**
+* **Bypass Integrity Checks**
 
-### Miscellaneous - Player
+---
 
-- **Bypass Integrity Checks**
-- **Infinite Stamina** - offline only
-- **Free Cam**
-- **Hand Chams** - Dropdown: Rainbow, Blur (Through Walls), Red Glow, White (Through Walls), Soul Crystal Red, Ghost, Big Boom, Green Glass, Skeleton, Orange Holo, Toxic Waste, NULL
-- **Weapon Chams** - Dropdown: Rainbow, Blur (Through Walls), Red Glow, White (Through Walls), Soul Crystal Red, Ghost, Big Boom, Green Glass, Skeleton, Orange Holo, Toxic Waste, NULL
-- **Local Player Chams** - Dropdown: Rainbow, Blur (Through Walls), Red Glow, White (Through Walls), Soul Crystal Red, Ghost, Big Boom, Green Glass, Skeleton, Orange Holo, Toxic Waste, NULL
+## Keys
 
-### Miscellaneous - World
+| Key | Action |
+| --- | --- |
+| UP | Open and close the menu |
+| X button | Aimbot activation |
+| F2 | Dump material list |
+| F9 | Close the cheat |
+| END | Close the cheat |
 
-- **Fov Changer** - Slider (70 to 160)
-- **Time Changer** - Slider (0 to 25)
-- **Remove Rain**
-- **Remove Snow**
+---
+
+## Build
+
+Requirements: Windows 10 or 11 x64, Visual Studio 2022 or MinGW with C++20, CMake 3.28 or newer, and a driver build that provides the read interface.
+
+```
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+```
+
+Links against `d3d9`, `d3dx9`, `dwmapi`, `psapi`, `dbghelp`, and the prebuilt `libZydis.a` / `libZycore.a`.
+
+Run as administrator. The cheat checks for elevation at startup and exits if it doesn't have it.
+
+---
+
+## How it works
+
+* External process, no DLL injection
+* Memory reads go through a kernel driver
+* Overlay is a transparent DX9 window that follows the game window
+* ImGui for rendering, Win32 and DX9 backends
+* Game state is cached on background threads behind SRW locks, so rendering never blocks on memory reads
+* Chams work by swapping Unity material instance IDs onto the skinned mesh renderers
+* `items.txt` is generated from the game bundles by the Python scripts in `Item Data - py`
+
+---
+
+## Notes
+
+* Driver communication is not included. `utils/driver/communication.h` is a stub, nothing links until you add your own.
+* A few paths are hardcoded and need changing before your first build: the PDB paths in `utils/disection/dumper.h`, and the `items.txt` path in `main.cpp`.
+* `-debug` uses normal API calls instead of the driver, useful for testing offline.
+* `-hide` hides the console, `-s` skips startup sleeps.
+* Designed for learning about memory manipulation.
