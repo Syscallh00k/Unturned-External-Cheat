@@ -28,10 +28,10 @@ Class names are pulled from `Assembly-CSharp` at runtime too, around 40 of them.
 ## Preview
 
 ![Preview](image.png)
-[![Preview Video](https://www.youtube.com/watch?v=QET96TBrvVE)
-[![Preview Video](https://www.youtube.com/watch?v=ynIRoeu5dUM)
-[![Preview Video](https://www.youtube.com/watch?v=lOGjlpwDf6Y)
-[![Preview Video](https://www.youtube.com/watch?v=DU3cgd5--DI)
+[![Preview Video](https://img.youtube.com/vi/QET96TBrvVE/maxresdefault.jpg)](https://www.youtube.com/watch?v=QET96TBrvVE)
+[![Preview Video](https://img.youtube.com/vi/ynIRoeu5dUM/maxresdefault.jpg)](https://www.youtube.com/watch?v=ynIRoeu5dUM)
+[![Preview Video](https://img.youtube.com/vi/lOGjlpwDf6Y/maxresdefault.jpg)](https://www.youtube.com/watch?v=lOGjlpwDf6Y)
+[![Preview Video](https://img.youtube.com/vi/DU3cgd5--DI/maxresdefault.jpg)](https://www.youtube.com/watch?v=DU3cgd5--DI)
 
 ---
 
