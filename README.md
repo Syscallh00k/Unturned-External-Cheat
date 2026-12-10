@@ -156,6 +156,16 @@ Class names are pulled from `Assembly-CSharp` at runtime too, around 40 of them.
 
 ---
 
+## TODO 
+  For auto updating to work properly, ur going to need to change both 'unity_pdb' & 'physx_pdb' variables,
+  containing a path directory to the games engine 'UnityPlayer.pdb' & 'PhysX.pdb' which is located in 'utils/disection/dumper.h' & 'utils/disection/disassembler.h'
+  You can find how to obtain these pdbs from this github repo '/Syscallh00k/Unity-2022.3.62f3-PhysX-4.1'
+
+  For fixing the games item list, you need to go to '/main.cpp' line 74, and change the path to our item list. 
+  You can dump a fresh list using the script located in 'Item Data - py' within the source directory 
+
+--- 
+
 ## Build
 
 Requirements: Windows 10 or 11 x64, Visual Studio 2022 or MinGW with C++20, CMake 3.28 or newer, and a driver build that provides the read interface.
