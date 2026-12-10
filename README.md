@@ -9,7 +9,7 @@
 
 ## Auto-Resolving Offsets
 
-The cheat automatically dumps and resolves all offsets at runtime. Instead of hardcoding addresses that break on every patch, it disassembles `UnityPlayer.dll` in memory and resolves the globals it needs with Zydis, then resolves the game classes through Mono.
+The cheat automatically dumps and resolves all offsets at runtime. Instead of hardcoding addresses that break on every patch, it disassembles `UnityPlayer.dll` & `GameAssembly.dll` in memory and resolves the globals it needs with Zydis, then resolves the game classes through Mono.
 
 Symbols resolved this way:
 
